@@ -130,7 +130,7 @@ let OVERSEAS = null;
 let OVERSEAS_STATE = { period: null };
 async function loadOverseasData() {
   try {
-    const res = await fetch('data/overseas_2026Q2.json?t=' + Date.now());
+    const res = await fetch('data/overseas_2026Q3.json?t=' + Date.now());
     if (!res.ok) return;
     OVERSEAS = await res.json();
     OVERSEAS_STATE.period = OVERSEAS.meta.defaultPeriod
@@ -1303,6 +1303,8 @@ function ovPeriodList() {
   years.forEach(y => {
     const h1 = [`${y}Q1`, `${y}Q2`].filter(has);
     const h2 = [`${y}Q3`, `${y}Q4`].filter(has);
+    if (h1.length === 2 && h2.length && y === qs.at(-1).slice(0, 2))
+      aggs.push({ key: y+'YTD', label: y+'YTD', quarters: [...h1,...h2], type: 'ytd' });
     if (h1.length === 2) aggs.push({ key: `${y}H1`, label: `${y}H1`, quarters: h1, type: 'h' });
     if (h2.length === 2) aggs.push({ key: `${y}H2`, label: `${y}H2`, quarters: h2, type: 'h' });
     if (h1.length + h2.length === 4) aggs.push({ key: `${y}FY`, label: `20${y}全年`, quarters: [...h1, ...h2], type: 'y' });
@@ -1335,7 +1337,10 @@ function ovAgg(quarters) {
     res.brand[b] = sum(O.brandQuarterly[b]);
     res.brandCn[b] = sum(O.brandChinaQuarterly[b]);
   });
-  O.meta.regionOrder.forEach(r => { res.region[r] = sum(O.regionQuarterlyTotal[r]); });
+  O.meta.regionOrder.forEach(r => {
+    const volumes = O.regionQuarterlyTotal[r];
+    res.region[r] = quarters.every(q => Number.isFinite(volumes[q])) ? sum(volumes) : null;
+  });
   return res;
 }
 // 全球 YoY：单季度优先用 IDC 官方值，多季度按合计计算
@@ -1355,30 +1360,34 @@ function ovBrandYoY(period, brand, cur, prev) {
   const val = prev ? (cur / prev - 1) * 100 : null;
   return { val, official: false };
 }
-// 区域份额：多季度按该区域出货量加权平均；缺失季度回退到最近可用季度
-function ovShareByPeriod(mapObj, quarters, weightFn) {
-  const O = OVERSEAS;
-  const keys = Object.keys(mapObj || {}).sort();
-  if (!keys.length) return {};
-  const pick = (q) => mapObj[q] || mapObj[keys.filter(k => k <= q).pop() || keys[keys.length - 1]];
-  const acc = {}, wSum = {};
-  quarters.forEach(q => {
-    const snap = pick(q);
-    if (!snap) return;
-    Object.entries(snap).forEach(([outer, inner]) => {
-      const w = weightFn(outer, q) || 1;
-      acc[outer] = acc[outer] || {};
-      wSum[outer] = (wSum[outer] || 0) + w;
-      Object.entries(inner).forEach(([k, v]) => { acc[outer][k] = (acc[outer][k] || 0) + v * w; });
-    });
-  });
+// 区域份额只使用同一市场、同一来源的完整季度。未披露的厂商不填零。
+function ovRegionalShares(O, quarters) {
   const out = {};
-  Object.keys(acc).forEach(outer => {
-    out[outer] = {};
-    const w = wSum[outer] || 1;
-    Object.entries(acc[outer]).forEach(([k, v]) => { out[outer][k] = v / w; });
-  });
+  for (const r of O.meta.regionOrder) {
+    const rows = quarters.map(q => O.regionBrandShare[q]?.[r] || {});
+    const weights = quarters.map(q => O.regionWeights[r][q]);
+    const one = quarters.length === 1;
+    const total = weights.reduce((a,b)=>a+b, 0);
+    out[r] = {};
+    for (const b of Object.keys(rows[0])) {
+      if (b === '其他' || !rows.every(row=>Number.isFinite(row[b]))) continue;
+      if (!one && !weights.every(w=>w>0)) continue;
+      const pct = one ? rows[0][b] : rows.reduce((s,row,i)=>s+row[b]*weights[i],0)/total;
+      const units = quarters.map(q=>O.regionBrandUnits[q][r][b]);
+      const direct = units.every(Number.isFinite);
+      const volume = direct ? units.reduce((a,b)=>a+b,0) : (total>0 ? total*pct/100 : null);
+      const est = quarters.some(q=>O.regionEstimates[q][r].includes(b) || (!one && O.regionVolumeEstimates[r]?.includes(q)));
+      out[r][b] = {pct, est, volume, direct};
+    }
+  }
   return out;
+}
+function ovComparable(b, quarters, overseas) {
+  if ((b === 'OPPO' || (overseas && ['Huawei','Honor'].includes(b))) && quarters.some(q=>q.startsWith('25'))) return false;
+  return !(overseas && b === 'Huawei' && quarters.includes('26Q3'));
+}
+function ovEstimated(b, quarters) {
+  return quarters.some(q=>OVERSEAS.brandQuarterlyStatus[b]?.[q] === 'ESTIMATE');
 }
 
 function buildOverseasPeriodBtns() {
@@ -1514,11 +1523,11 @@ function renderOverseas() {
   const ranking = brands.map(b => {
     const c = cur.brand[b] || 0;
     const p = prev.brand[b] || 0;
-    const yoyInfo = ovBrandYoY(period, b, c, p);
+    const yoyInfo = ovComparable(b,period.quarters,false) ? ovBrandYoY(period, b, c, p) : {val:null};
     const share = cur.total ? (c / cur.total * 100) : 0;
     const curOv = Math.max(0, c - (cur.brandCn[b] || 0));
     const prevOv = Math.max(0, p - (prev.brandCn[b] || 0));
-    const ovYoy = prevOv ? ((curOv / prevOv - 1) * 100) : null;
+    const ovYoy = prevOv && ovComparable(b,period.quarters,true) ? ((curOv / prevOv - 1) * 100) : null;
     return { b, cur: c, prev: p, yoy: yoyInfo.val, official: yoyInfo.official, share, curOv, prevOv, ovYoy };
   }).sort((a, c) => c.cur - a.cur);
 
@@ -1538,15 +1547,17 @@ function renderOverseas() {
     else if (r.yoy != null && r.yoy <= -15) rowStyle = 'background:#fef2f2; font-weight:700;';
     const ovCls = r.ovYoy == null ? '' : (r.ovYoy >= 0 ? 'pos' : 'neg');
     const mark = r.official ? '<span title="IDC 官方公布值" style="color:#0ea5e9;">*</span>' : '';
+    const est = ovEstimated(r.b,period.quarters) ? '†' : '';
+    const baseEst = ovEstimated(r.b,prevQs) ? '†' : '';
     topHtml += `<tr style="${rowStyle}">
       <td style="text-align:center;">#${i+1}</td>
       <td style="text-align:left;"><span style="display:inline-block;width:10px;height:10px;background:${bColor(r.b)};border-radius:50%;margin-right:6px;vertical-align:middle;"></span>${r.b}</td>
-      <td style="text-align:center;"><b>${r.cur.toFixed(1)}</b></td>
+      <td style="text-align:center;"><b>${r.cur.toFixed(1)}</b>${est}</td>
       <td style="text-align:center;">${r.share.toFixed(1)}%</td>
-      <td style="text-align:center;">${r.prev ? r.prev.toFixed(1) : '-'}</td>
-      <td style="text-align:center;" class="${r.yoy==null?'':(r.yoy>=0?'pos':'neg')}">${r.yoy==null?'-':((r.yoy>=0?'+':'')+r.yoy.toFixed(1)+'%'+mark)}</td>
-      <td style="text-align:center;"><b>${r.curOv.toFixed(1)}</b></td>
-      <td style="text-align:center;" class="${ovCls}">${r.ovYoy==null?'-':((r.ovYoy>=0?'+':'')+r.ovYoy.toFixed(1)+'%')}</td>
+      <td style="text-align:center;">${r.prev ? r.prev.toFixed(1)+baseEst : '-'}</td>
+      <td style="text-align:center;" class="${r.yoy==null?'':(r.yoy>=0?'pos':'neg')}">${r.yoy==null?'-':((r.yoy>=0?'+':'')+r.yoy.toFixed(1)+'%'+(mark||est||baseEst))}</td>
+      <td style="text-align:center;"><b>${r.curOv.toFixed(1)}</b>${est}</td>
+      <td style="text-align:center;" class="${ovCls}">${r.ovYoy==null?'-':((r.ovYoy>=0?'+':'')+r.ovYoy.toFixed(1)+'%'+(est||baseEst))}</td>
     </tr>`;
   });
   const totOv = cur.total - cur.china;
@@ -1562,8 +1573,7 @@ function renderOverseas() {
     <td style="text-align:center;" class="${overseasYoY==null?'':(overseasYoY>=0?'pos':'neg')}">${fmtYoY(overseasYoY)}</td>
   </tr>`;
   topHtml += `</tbody><tfoot><tr><td colspan="8" style="text-align:left; font-size:11px; color:#64748b; font-weight:400;">
-    <span style="color:#0ea5e9;">*</span> = IDC 官方公布的全球 YoY；海外出货与海外 YoY 均为“全球 − 中国”倒减计算，不是 IDC 直接披露值。
-    ${totOvPrev ? '' : ''}
+    <span style="color:#0ea5e9;">*</span> IDC 公布的全球同比　† 含估算或反推　— 缺少可比数据。累计同比按两期出货总量计算。
   </td></tr></tfoot>`;
   $('#overseasTopTbl').innerHTML = topHtml;
 
@@ -1578,7 +1588,7 @@ function renderOverseas() {
   Plotly.newPlot('chartOverseasSplit', [
     { x: splitData.map(d=>d.b), y: splitData.map(d=>d.overseas), name:'海外', type:'bar',
       marker:{color:'#0891b2'},
-      text: splitData.map(d=>d.overseas.toFixed(1)+'M ('+d.ovRate.toFixed(0)+'%)'),
+      text: splitData.map(d=>d.overseas.toFixed(1)+'M'+(ovEstimated(d.b,period.quarters)?'†':'')+' ('+d.ovRate.toFixed(0)+'%)'),
       textposition:'inside', textfont:{size:10,color:'#fff'} },
     { x: splitData.map(d=>d.b), y: splitData.map(d=>d.china), name:'中国', type:'bar',
       marker:{color:'#c8102e'},
@@ -1592,14 +1602,8 @@ function renderOverseas() {
     margin:{t:20, b:60, l:55, r:30}, bargap:0.3
   }, {responsive:true, displayModeBar:false});
 
-  // ===== ③-b 25Q1–26Q2 分厂商海外出货与 YoY 固定明细 =====
-  const detailQs = ['25Q1','25Q2','25Q3','25Q4','26Q1','26Q2'];
-  const statusMark = (status) => {
-    if (status === 'ESTIMATE') return '<span title="公开信息约束估算" style="color:#d97706;">†</span>';
-    if (status === 'IDC_YOY_DERIVED') return '<span title="按 IDC 官方全球同比反推绝对量" style="color:#7c3aed;">‡</span>';
-    if (status === 'IDC_OLD_SCOPE') return '<span title="IDC 旧 OPPO 口径，未并入 realme" style="color:#dc2626;">§</span>';
-    return '';
-  };
+  // ===== ③-b 25Q1–26Q3 分厂商海外出货与 YoY 固定明细 =====
+  const detailQs = O.meta.detailQuarters;
   let detailHtml = '<thead><tr><th rowspan="2" style="text-align:left;min-width:92px;position:sticky;left:0;background:#f8fafc;z-index:2;">厂商</th>' +
     detailQs.map(q => `<th colspan="2" style="text-align:center;">${q}</th>`).join('') +
     '</tr><tr>' + detailQs.map(() => '<th style="text-align:center;min-width:82px;">海外(M)</th><th style="text-align:center;min-width:76px;">YoY</th>').join('') + '</tr></thead><tbody>';
@@ -1613,15 +1617,14 @@ function renderOverseas() {
       const prevChina = O.brandChinaQuarterly[b]?.[prevQ] || 0;
       const overseas = Math.max(0, global - china);
       const prevOverseas = Math.max(0, prevGlobal - prevChina);
-      const yoy = prevOverseas ? (overseas / prevOverseas - 1) * 100 : null;
-      const mark = statusMark(O.brandQuarterlyStatus?.[b]?.[q]);
-      detailHtml += `<td style="text-align:center;"><b>${overseas.toFixed(1)}</b>${mark}</td><td style="text-align:center;" class="${yoy==null?'':(yoy>=0?'pos':'neg')}">${yoy==null?'-':fmtYoY(yoy)}</td>`;
+      const yoy = prevOverseas && ovComparable(b,[q],true) ? (overseas / prevOverseas - 1) * 100 : null;
+      const mark = ovEstimated(b,[q]) ? '<span style="color:#d97706;">†</span>' : '';
+      detailHtml += `<td style="text-align:center;"><b>${overseas.toFixed(1)}</b>${mark}</td><td style="text-align:center;" class="${yoy==null?'':(yoy>=0?'pos':'neg')}">${yoy==null?'-':fmtYoY(yoy)+(ovEstimated(b,[q,prevQ])?'†':'')}</td>`;
     });
     detailHtml += '</tr>';
   });
-  detailHtml += '</tbody><tfoot><tr><td colspan="13" style="text-align:left;font-size:11px;color:#64748b;font-weight:400;line-height:1.7;">' +
-    '海外(M) = 全球厂商出货 − 中国厂商出货；YoY = 当季海外推算值 / 上年同期海外推算值 − 1。' +
-    '<span style="color:#d97706;">†</span> 公开信息约束估算；<span style="color:#7c3aed;">‡</span> IDC 官方全球同比反推；<span style="color:#dc2626;">§</span> OPPO 旧口径（未并入 realme），与 26Q1 起口径存在断点。' +
+  detailHtml += '</tbody><tfoot><tr><td colspan="15" style="text-align:left;font-size:11px;color:#64748b;font-weight:400;line-height:1.7;">' +
+    '† 含估算或反推，详见下载表。2024 年 OPPO 未合并 realme，荣耀、华为海外基数待核，三家 2025 年海外同比留空。' +
     '</td></tr></tfoot>';
   $('#overseasVendorQuarterlyTbl').innerHTML = detailHtml;
 
@@ -1629,63 +1632,73 @@ function renderOverseas() {
   if (sourceLedger && O.sourceLedger) {
     sourceLedger.innerHTML = O.sourceLedger.map(s =>
       `<div><b>${s.period}</b>：<a href="${s.url}" target="_blank" rel="noopener" style="color:#2563eb;">${s.label}</a></div>`
-    ).join('') + '<div style="margin-top:6px;color:#92400e;"><b>口径边界：</b>IDC Tracker 订阅库可直接查询区域/国家/厂商，但公开新闻稿没有完整 8 厂商海外表；因此本页的“海外”统一为倒减推算。</div>';
+    ).join('') + '<div style="margin-top:6px;color:#92400e;">'+O.meta.note+'</div>';
   }
 
   // ===== ④ 各区域 TOP 厂商 — 多子图水平柱 =====
-  const regionShare = ovShareByPeriod(O.regionBrandShare, period.quarters,
-    (r, q) => O.regionQuarterlyTotal[r]?.[q] || 0);
+  const regionShare = ovRegionalShares(O, period.quarters);
+  const shareText = d => d ? Number(d.pct.toFixed(1))+'%'+(d.est?'†':'') : '—';
+  const info = (r,b) => {
+    const d = regionShare[r][b];
+    if (!d) return '未披露';
+    const volume = d.volume == null ? '' : '<br>出货'+(d.direct?'':'约')+(d.volume*100).toFixed(1)+' 万台'+(d.direct?'':'†');
+    return shareText(d)+volume+'<br>'+O.regionSource[r];
+  };
+  $('#regionScope').textContent = O.regionNotes + ' † 含估算。合计按当地出货量加权，缺少完整季度份额或权重时留空。悬停可查看可核实的出货量或按份额推算的数量。' + O.regionSupplement;
   const N = regions.length;
-  const xGap = 0.04;
+  const xGap = 0.063;
   const xSlot = (1 - xGap*(N-1)) / N;
   const regionTraces2 = [];
   const regionAnn = [];
   regions.forEach((r, idx) => {
     const xL = idx*(xSlot+xGap);
     const shares = regionShare[r] || {};
-    const arr = Object.entries(shares).sort((a,b)=>b[1]-a[1]).slice(0,6);
+    const arr = Object.entries(shares).sort((a,b)=>b[1].pct-a[1].pct).slice(0,6);
     const i = idx+1;
     const xKey = idx===0?'x':'x'+i, yKey = idx===0?'y':'y'+i;
     regionTraces2.push({
-      x: arr.map(e=>e[1]),
+      x: arr.map(e=>e[1].pct),
       y: arr.map(e=>e[0]),
       type:'bar', orientation:'h',
       marker:{color: arr.map(e=>bColor(e[0]) || '#94a3b8')},
-      text: arr.map(e=>e[1].toFixed(0)+'%'),
-      textposition:'inside', insidetextanchor:'end',
+      text: arr.map(e=>shareText(e[1])),
+      customdata: arr.map(e=>info(r,e[0])),
+      textposition:arr.map(e=>e[1].pct < arr[0][1].pct*.45 ? 'outside' : 'inside'), textangle:0, cliponaxis:false, outsidetextfont:{color:'#334155',size:10},
       textfont:{size:10,color:'#fff'},
-      hovertemplate:'%{y} 在 '+r+'：%{x:.1f}%<extra></extra>',
+      hovertemplate:'%{y} 在 '+r+'　%{customdata}<extra></extra>',
       xaxis: xKey, yaxis: yKey, showlegend: false
     });
+    const approx = period.quarters.some(q=>O.regionVolumeEstimates[r]?.includes(q));
+    const size = cur.region[r] == null ? '总量 —' : (approx?'约':'')+Number((cur.region[r]*100).toFixed(1))+'万台';
+    if (!arr.length) regionAnn.push({text:'暂无数据',font:{size:10,color:'#94a3b8'},xanchor:'center',xref:'paper',yref:'paper',x:xL+xSlot/2,y:0.5,showarrow:false});
     regionAnn.push({
-      text:`<b style="color:${rColor(r)}">${r}</b>`, xref:'paper', yref:'paper',
+      text:`<b style="color:${rColor(r)}">${r}</b><br>${size}`, xref:'paper', yref:'paper',
       x: xL, y: 1.02, xanchor:'left', yanchor:'bottom', showarrow:false, font:{size:12}
     });
   });
-  const layoutR = { margin:{t:30,l:10,r:10,b:10}, height:460, annotations: regionAnn, showlegend:false };
+  const layoutR = { margin:{t:56,l:64,r:20,b:10}, height:460, annotations: regionAnn, showlegend:false };
   regions.forEach((r, idx) => {
     const xL = idx*(xSlot+xGap), xR = xL+xSlot;
     const i = idx+1;
     const xKey = idx===0?'xaxis':'xaxis'+i, yKey = idx===0?'yaxis':'yaxis'+i;
     layoutR[xKey] = {domain:[xL,xR], anchor:idx===0?'y':'y'+i, showticklabels:false, showgrid:false, zeroline:false};
-    layoutR[yKey] = {domain:[0,1], anchor:idx===0?'x':'x'+i, autorange:'reversed', automargin:true, tickfont:{size:10}, showgrid:false};
+    layoutR[yKey] = {domain:[0,1], anchor:idx===0?'x':'x'+i, visible:Object.keys(regionShare[r]).length>0, zeroline:false, autorange:'reversed', automargin:true, tickfont:{size:10}, showgrid:false};
   });
   Plotly.newPlot('chartRegionShare', regionTraces2, layoutR, {responsive:true, displayModeBar:false});
 
   // ===== ⑤ 品牌×区域 热力图 =====
-  const brandRegion = ovShareByPeriod(O.brandRegionShare, period.quarters,
-    (b, q) => O.brandQuarterly[b]?.[q] || 0);
-  const z = brands.map(b => regions.map(r => (brandRegion[b]||{})[r] || 0));
+  const z = brands.map(b => regions.map(r => regionShare[r][b]?.pct ?? null));
   Plotly.newPlot('chartBrandRegion', [{
     z: z, x: regions, y: brands, type:'heatmap',
     colorscale:[[0,'#f8fafc'],[0.3,'#bfdbfe'],[0.6,'#3b82f6'],[1,'#1e3a8a']],
-    text: z.map(row => row.map(v => v>0 ? v.toFixed(0)+'%' : '')),
+    text: brands.map(b=>regions.map(r=>shareText(regionShare[r][b]))),
+    customdata: brands.map(b=>regions.map(r=>info(r,b))), hoverongaps:false,
     texttemplate:'%{text}', textfont:{size:11},
-    hovertemplate:'%{y} 在 %{x}: %{z:.1f}%<extra></extra>',
+    hovertemplate:'%{y} 在 %{x}　%{customdata}<extra></extra>',
     colorbar:{title:'份额 %', tickfont:{size:9}}
   }], {
     margin:{t:20,b:60,l:80,r:30},
-    xaxis:{tickfont:{size:11}}, yaxis:{tickfont:{size:11}, automargin:true}
+    xaxis:{tickfont:{size:11},showgrid:false}, yaxis:{tickfont:{size:11}, automargin:true,showgrid:false}
   }, {responsive:true, displayModeBar:false});
 
   // ===== ⑤ 中国厂商海外占比柱状对比 =====
@@ -1702,7 +1715,7 @@ function renderOverseas() {
     y: cnData.map(d=>d.overseasRate),
     type:'bar',
     marker:{color: cnData.map(d=>bColor(d.b))},
-    text: cnData.map(d => d.overseasRate.toFixed(0)+'% ('+d.overseas.toFixed(1)+'M)'),
+    text: cnData.map(d => d.overseasRate.toFixed(0)+'% ('+d.overseas.toFixed(1)+'M)'+(ovEstimated(d.b,period.quarters)?'†':'')),
     textposition:'outside', textfont:{size:11,color:'#1e293b',weight:700}, cliponaxis:false
   }], {
     yaxis:{title:'海外出货占比 (%)', ticksuffix:'%', range:[0, 110], automargin:true},
@@ -1765,4 +1778,7 @@ function renderNews() {
 // ================== 启动 ==================
 window.toggleModel = toggleModel; // 暴露给行内 onclick
 bindEvents();
+if (location.hash === '#overseas' || location.hash.startsWith('#osec-')) {
+  document.querySelector('[data-tab="overseas"]').click();
+}
 loadData();

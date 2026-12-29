@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 
-const data = JSON.parse(fs.readFileSync(new URL('../data/overseas_2026Q2.json', import.meta.url), 'utf8'));
-const publicChecks = JSON.parse(fs.readFileSync(new URL('../data/idc_public_vendor_checks_25Q1_26Q2.json', import.meta.url), 'utf8'));
-const periods = ['25Q1', '25Q2', '25Q3', '25Q4', '26Q1', '26Q2'];
+const data = JSON.parse(fs.readFileSync(new URL('../data/overseas_2026Q3.json', import.meta.url), 'utf8'));
+const publicChecks = JSON.parse(fs.readFileSync(new URL('../data/idc_public_vendor_checks_25Q1_26Q3.json', import.meta.url), 'utf8'));
+const periods = data.meta.detailQuarters;
 const brands = data.meta.brandOrder;
 const errors = [];
 
@@ -51,7 +51,7 @@ for (const brand of brands) {
   for (const period of periods) {
     const current = overseas(brand, period);
     const base = overseas(brand, previous(period));
-    const yoy = base ? (current / base - 1) * 100 : null;
+    const yoy = base && !(brand === 'Huawei' && period === '26Q3') && !(['OPPO','Huawei','Honor'].includes(brand) && period.startsWith('25')) ? (current / base - 1) * 100 : null;
     cells.push(current.toFixed(2), yoy == null ? '-' : `${yoy.toFixed(1)}%`);
   }
   console.log(cells.join('\t'));
@@ -67,4 +67,4 @@ if (errors.length) {
 }
 
 const officialVendorChecks = periods.reduce((sum, period) => sum + Object.keys(publicChecks[period].vendors).length, 0) + publicChecks.additionalPublicChecks.length;
-console.log(`PASS: 6 IDC market totals, ${officialVendorChecks} public IDC vendor cells and ${brands.length * periods.length} overseas formulas checked.`);
+console.log(`PASS: ${periods.length} IDC market totals, ${officialVendorChecks} public IDC vendor cells and ${brands.length * periods.length} overseas formulas checked.`);

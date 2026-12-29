@@ -1,0 +1,151 @@
+{
+  "25Q1": {
+    "total": 302.6,
+    "priorTotal": 289.4,
+    "totalYoy": 4.6,
+    "status": "IDC_REVISED",
+    "label": "IDC 26Q1 同期重列",
+    "url": "https://www.itechguides.com/global-smartphone-shipments-fell-2-9-in-q1-2026-ending-a-growth-streak/",
+    "vendors": {
+      "Samsung": 60.6,
+      "Apple": 59.1,
+      "Xiaomi": 41.8,
+      "OPPO": 34.1,
+      "vivo": 22.7
+    },
+    "officialYoy": {}
+  },
+  "25Q2": {
+    "total": 298.3,
+    "priorTotal": 292.2,
+    "totalYoy": 2.1,
+    "status": "IDC_REVISED",
+    "label": "IDC 26Q2 同期重列",
+    "url": "https://www.idc.com/tech-market-trends/smartphone-market-share/quarterly-market-share/",
+    "vendors": {
+      "Samsung": 58.0,
+      "Apple": 48.5,
+      "Xiaomi": 42.4,
+      "OPPO": 34.9,
+      "vivo": 26.3
+    },
+    "officialYoy": {
+      "Transsion": -1.7
+    }
+  },
+  "25Q3": {
+    "total": 327.3,
+    "priorTotal": 316.1,
+    "totalYoy": 3.5,
+    "status": "IDC_REVISED",
+    "label": "IDC 26Q3 同期重列",
+    "url": "https://www.idc.com/tech-market-trends/smartphone-market-share/",
+    "vendors": {
+      "Samsung": 61.4,
+      "Apple": 59.7,
+      "Xiaomi": 43.4,
+      "OPPO": 39.1,
+      "vivo": 27.9
+    },
+    "officialYoy": {}
+  },
+  "25Q4": {
+    "total": 336.9,
+    "priorTotal": 331.7,
+    "totalYoy": 2.4,
+    "status": "IDC_FINAL",
+    "label": "IDC 25Q4 终值存档，OPPO 另加 realme",
+    "url": "https://www.scribd.com/document/1023502313/IDC-Smartphone-Market-Insights-2024-2025",
+    "vendors": {
+      "Samsung": 61.2,
+      "Apple": 84.6,
+      "Xiaomi": 37.8,
+      "vivo": 27.0
+    },
+    "officialYoy": {
+      "Samsung": 18.3,
+      "Apple": 8.6,
+      "Xiaomi": -11.5,
+      "vivo": -0.5
+    }
+  },
+  "26Q1": {
+    "total": 293.8,
+    "priorTotal": 302.6,
+    "totalYoy": -2.9,
+    "status": "IDC_FINAL",
+    "label": "IDC 26Q1 终值转引",
+    "url": "https://www.itechguides.com/global-smartphone-shipments-fell-2-9-in-q1-2026-ending-a-growth-streak/",
+    "vendors": {
+      "Samsung": 62.4,
+      "Apple": 61.8,
+      "Xiaomi": 33.8,
+      "OPPO": 30.7,
+      "vivo": 21.2
+    },
+    "officialYoy": {
+      "Samsung": 2.9,
+      "Apple": 4.4,
+      "Xiaomi": -19.1,
+      "OPPO": -9.9,
+      "vivo": -6.9,
+      "Honor": 24.9
+    }
+  },
+  "26Q2": {
+    "total": 276.3,
+    "priorTotal": 298.3,
+    "totalYoy": -7.4,
+    "status": "IDC_FINAL",
+    "label": "IDC 26Q2 终值",
+    "url": "https://www.idc.com/tech-market-trends/smartphone-market-share/quarterly-market-share/",
+    "vendors": {
+      "Samsung": 62.7,
+      "Apple": 55.7,
+      "Xiaomi": 31.2,
+      "OPPO": 28.9,
+      "vivo": 21.2
+    },
+    "officialYoy": {
+      "Samsung": 8.1,
+      "Apple": 14.9,
+      "Xiaomi": -26.4,
+      "OPPO": -17.1,
+      "vivo": -19.6,
+      "Huawei": 19.9
+    }
+  },
+  "additionalPublicChecks": [
+    {
+      "period": "25Q2",
+      "brand": "Transsion",
+      "shipment": 25.1,
+      "yoy": -1.7,
+      "status": "IDC_PRELIM",
+      "label": "IDC 25Q2当期初值表",
+      "url": "https://www.idc.com/resource-center/press-releases/worldwide-smartphone-market-grows-1-0-in-q2-2025-despite-global-uncertainty-and-weak-demand-in-china-according-to-idc/"
+    }
+  ],
+  "26Q3": {
+    "total": 258.1,
+    "priorTotal": 327.3,
+    "totalYoy": -21.2,
+    "status": "IDC_FINAL",
+    "label": "IDC 26Q3 终值",
+    "url": "https://www.idc.com/tech-market-trends/smartphone-market-share/",
+    "vendors": {
+      "Samsung": 57.8,
+      "Apple": 57.4,
+      "Xiaomi": 30.7,
+      "OPPO": 25.0,
+      "vivo": 19.2
+    },
+    "officialYoy": {
+      "Samsung": -5.8,
+      "Apple": -3.9,
+      "Xiaomi": -29.2,
+      "OPPO": -36,
+      "vivo": -31.2
+    }
+  }
+}

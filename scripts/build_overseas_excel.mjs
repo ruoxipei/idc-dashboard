@@ -3,12 +3,12 @@ import path from 'node:path';
 import { SpreadsheetFile, Workbook } from '@oai/artifact-tool';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const data = JSON.parse(await fs.readFile(path.join(root, 'data/overseas_2026Q2.json'), 'utf8'));
-const publicChecks = JSON.parse(await fs.readFile(path.join(root, 'data/idc_public_vendor_checks_25Q1_26Q2.json'), 'utf8'));
-const periods = ['25Q1', '25Q2', '25Q3', '25Q4', '26Q1', '26Q2'];
+const data = JSON.parse(await fs.readFile(path.join(root, 'data/overseas_2026Q3.json'), 'utf8'));
+const publicChecks = JSON.parse(await fs.readFile(path.join(root, 'data/idc_public_vendor_checks_25Q1_26Q3.json'), 'utf8'));
+const periods = data.meta.detailQuarters;
 const brands = data.meta.brandOrder;
-const outputDir = process.env.OVERSEAS_XLSX_OUTPUT_DIR || '/Users/ruoxipei/Desktop/idc-dashboard/outputs/019ffa1b-3225-7383-9cb3-2dc07858f029';
-const outputPath = path.join(outputDir, 'IDC海外手机出货_25Q1-26Q2_校验修正版.xlsx');
+const outputDir = process.env.OVERSEAS_XLSX_OUTPUT_DIR || path.join(root, 'work','overseas');
+const outputPath = path.join(outputDir, 'IDC海外手机出货_25Q1-26Q3.xlsx');
 await fs.mkdir(outputDir, { recursive: true });
 
 const workbook = Workbook.create();
@@ -56,7 +56,7 @@ function validationFor(brand, period, shipment) {
     return '与IDC当期公开表一致';
   }
   const status = data.brandQuarterlyStatus[brand][period];
-  if (status === 'IDC_YOY_DERIVED') return 'IDC官方同比反推，非直接绝对量';
+  if (status === 'IDC_VIA_MM') return 'MacroMicro 转引 IDC';
   if (status === 'IDC_OLD_SCOPE') return '旧口径/非当前Top 5，无法用当前公开表复核';
   return '公开信息估算，非IDC直接披露';
 }
@@ -88,8 +88,8 @@ for (const brand of brands) {
       null,
       null,
       data.brandQuarterlyStatus[brand][period],
-      source.label,
-      source.url,
+      data.brandMethods[brand][period],
+      extraCheckMap.get(`${brand}|${period}`)?.url ?? (source.vendors[brand] !== undefined ? source.url : '见来源说明'),
       validation,
       null,
     ]);
@@ -113,7 +113,7 @@ for (const period of periods) {
     null,
     null,
     `${source.status} / CHINA_CONFIRMED`,
-    `${source.label}；中国总量为用户确认准确看板`,
+    `${source.label}；中国总量取 IDC PRC 1125`,
     source.url,
     '全球总量与IDC公开表一致',
     source.totalYoy / 100,
@@ -130,11 +130,16 @@ calc.getRange('A1:P1').format = blueHeader;
 const calcEndRow = calcRows.length + 1;
 calc.getRange(`A2:P${calcEndRow}`).values = calcRows;
 for (let row = 2; row <= calcEndRow; row += 1) {
+  const [q,b] = calcRows[row-2];
+  const prior = calcIndex.get((b+'|25'+q.slice(2)));
+  if (q.startsWith('26')) calc.getRange(`F${row}:G${row}`).formulas = [[`=C${prior}`,`=D${prior}`]];
   calc.getRange(`E${row}`).formulas = [[`=C${row}-D${row}`]];
   calc.getRange(`H${row}`).formulas = [[`=F${row}-G${row}`]];
   calc.getRange(`I${row}`).formulas = [[`=IF(F${row}=0,"",C${row}/F${row}-1)`]];
   calc.getRange(`J${row}`).formulas = [[`=IF(G${row}=0,"",D${row}/G${row}-1)`]];
   calc.getRange(`K${row}`).formulas = [[`=IF(H${row}=0,"",E${row}/H${row}-1)`]];
+  if ((q.startsWith('25') && ['Honor','Huawei','OPPO'].includes(b)) || (b==='Huawei' && q==='26Q3')) calc.getRange(`K${row}`).values = [['—']];
+  if (q.startsWith('25') && b==='OPPO') calc.getRange(`I${row}`).values = [['—']];
   if (calcRows[row - 2][15] === null) {
     const [period, brand] = calcRows[row - 2];
     const officialYoy = publicChecks[period].officialYoy[brand];
@@ -167,7 +172,7 @@ const marketConfigs = [
     priorCol: 'F',
     yoyCol: 'P',
     accent: '#DBEAFE',
-    note: '全球绝对量优先采用IDC公开Top 5表；橙/紫/红为估算、同比反推或旧口径。厂商YoY有公开值时取IDC，否则按底稿计算；25Q1/25Q2重列值的版本边界见“校验结果”。',
+    note: '橙色表示估算或反推。OPPO 含 realme 和一加，vivo 含 iQOO。2024 年 OPPO 范围不同，相关同比留空。',
   },
   {
     sheet: chinaSheet,
@@ -176,7 +181,7 @@ const marketConfigs = [
     priorCol: 'G',
     yoyCol: 'J',
     accent: '#FEE2E2',
-    note: '中国厂商与市场总量完整保留用户确认准确的看板底稿；YoY按同一份中国底稿计算。',
+    note: '中国大陆采用 IDC PRC 1125 版智能手机出货。传音大陆按约定记零，华为仅计本品牌。',
   },
   {
     sheet: overseasSheet,
@@ -185,12 +190,13 @@ const marketConfigs = [
     priorCol: 'H',
     yoyCol: 'K',
     accent: '#CFFAFE',
-    note: '海外不是IDC直接公布字段；每个单元格均为全球出货减中国出货，YoY按倒减后的同期值计算。',
+    note: '橙色表示估算或反推。海外按全球减大陆计算，传音按全球计。荣耀、华为、OPPO 的 2025 年海外同比缺少可比基数，华为 26Q3 采用比例估算，相关同比留空。',
   },
 ];
 
-const quarterColumns = [['I','J'], ['K','L'], ['M','N'], ['O','P'], ['Q','R'], ['S','T']];
+const quarterColumns = [['I','J'], ['K','L'], ['M','N'], ['O','P'], ['Q','R'], ['S','T'], ['U','V']];
 const halfDefs = [
+  { label: '26YTD', cols: ['W','X'], current: ['Q','S','U'], periods: ['26Q1','26Q2','26Q3'] },
   { label: '25H1', cols: ['B','C'], current: ['I','K'], periods: ['25Q1','25Q2'] },
   { label: '25H2', cols: ['D','E'], current: ['M','O'], periods: ['25Q3','25Q4'] },
   { label: '26H1', cols: ['F','G'], current: ['Q','S'], periods: ['26Q1','26Q2'], compareCell: 'B' },
@@ -220,10 +226,10 @@ function vendorPriorRefs(config, sourcePeriods) {
 for (const config of marketConfigs) {
   const sheet = config.sheet;
   sheet.showGridLines = false;
-  sheet.getRange('A1:T1').merge();
-  sheet.getRange('A1').values = [[`IDC口径${config.name}手机出货｜25Q1–26Q2 + 半年汇总`]];
-  sheet.getRange('A1:T1').format = titleStyle;
-  sheet.getRange('A1:T1').format.rowHeight = 30;
+  sheet.getRange('A1:X1').merge();
+  sheet.getRange('A1').values = [[`${config.name}智能手机出货｜25Q1–26Q3 · 半年及前三季累计`]];
+  sheet.getRange('A1:X1').format = titleStyle;
+  sheet.getRange('A1:X1').format.rowHeight = 30;
   sheet.getRange('A2:A3').merge();
   sheet.getRange('A2').values = [['厂商']];
   sheet.getRange('A2:A3').format = blackHeader;
@@ -258,7 +264,7 @@ for (const config of marketConfigs) {
     });
     for (const def of halfDefs) {
       const [shipmentCol, yoyCol] = def.cols;
-      sheet.getRange(`${shipmentCol}${row}`).formulas = [[`=SUM(${def.current[0]}${row},${def.current[1]}${row})`]];
+      sheet.getRange(`${shipmentCol}${row}`).formulas = [[`=SUM(${def.current.map(col => col+row).join(',')})`]];
       if (def.compareCell) {
         sheet.getRange(`${yoyCol}${row}`).formulas = [[`=IF(${def.compareCell}${row}=0,"",${shipmentCol}${row}/${def.compareCell}${row}-1)`]];
       } else {
@@ -275,8 +281,8 @@ for (const config of marketConfigs) {
   const marketTotalRow = 14;
   sheet.getRange(`A${vendorTotalRow}`).values = [['8厂商合计']];
   sheet.getRange(`A${marketTotalRow}`).values = [[`${config.name}市场总计`]];
-  sheet.getRange(`A${vendorTotalRow}:T${vendorTotalRow}`).format = { fill: '#ECFDF5', font: { bold: true, color: '#065F46' }, borders: bodyBorder };
-  sheet.getRange(`A${marketTotalRow}:T${marketTotalRow}`).format = { fill: config.accent, font: { bold: true, color: '#1E3A8A' }, borders: bodyBorder };
+  sheet.getRange(`A${vendorTotalRow}:X${vendorTotalRow}`).format = { fill: '#ECFDF5', font: { bold: true, color: '#065F46' }, borders: bodyBorder };
+  sheet.getRange(`A${marketTotalRow}:X${marketTotalRow}`).format = { fill: config.accent, font: { bold: true, color: '#1E3A8A' }, borders: bodyBorder };
 
   periods.forEach((period, index) => {
     const [shipmentCol, yoyCol] = quarterColumns[index];
@@ -291,7 +297,7 @@ for (const config of marketConfigs) {
   for (const def of halfDefs) {
     const [shipmentCol, yoyCol] = def.cols;
     for (const row of [vendorTotalRow, marketTotalRow]) {
-      sheet.getRange(`${shipmentCol}${row}`).formulas = [[`=SUM(${def.current[0]}${row},${def.current[1]}${row})`]];
+      sheet.getRange(`${shipmentCol}${row}`).formulas = [[`=SUM(${def.current.map(col => col+row).join(',')})`]];
     }
     if (def.compareCell) {
       for (const row of [vendorTotalRow, marketTotalRow]) {
@@ -306,19 +312,29 @@ for (const config of marketConfigs) {
   }
 
   for (const row of [...Array(8).keys()].map((n) => n + 4).concat([vendorTotalRow, marketTotalRow])) {
-    for (const col of ['B','D','F','I','K','M','O','Q','S']) sheet.getRange(`${col}${row}`).format.numberFormat = '0.0';
-    for (const col of ['C','E','G','J','L','N','P','R','T']) sheet.getRange(`${col}${row}`).format.numberFormat = '+0.0%;-0.0%;0.0%';
+    for (const col of ['B','D','F','I','K','M','O','Q','S','U','W']) sheet.getRange(`${col}${row}`).format.numberFormat = '0.0';
+    for (const col of ['C','E','G','J','L','N','P','R','T','V','X']) sheet.getRange(`${col}${row}`).format.numberFormat = '+0.0%;-0.0%;0.0%';
   }
-  sheet.getRange('A15:T15').merge();
+  // Keep non-comparable growth blank even in aggregate columns.
+  for (const [shipment,yoy] of [...quarterColumns,...halfDefs.map(d=>d.cols)]) {
+    const last = ['U','W'].includes(shipment);
+    const early = ['B','D','I','K','M','O'].includes(shipment);
+    if (early && config.name!=='中国') {
+      for (const r of (config.name==='海外'?[7,9,10,13]:[9,13])) sheet.getRange(yoy+r).values=[['—']];
+    }
+    if(last && config.name==='海外') sheet.getRange(yoy+'10').values=[['—']];
+    if(config.name==='中国') sheet.getRange(yoy+'11').values=[['—']];
+  }
+  sheet.getRange('A15:X15').merge();
   sheet.getRange('A15').values = [[config.note]];
-  sheet.getRange('A15:T15').format = { fill: '#F3F4F6', font: { color: '#4B5563', italic: true }, wrapText: true, verticalAlignment: 'center' };
-  sheet.getRange('A15:T15').format.rowHeight = 32;
-  sheet.getRange('A1:T15').format.font = { name: 'Arial' };
+  sheet.getRange('A15:X15').format = { fill: '#F3F4F6', font: { color: '#4B5563', italic: true }, wrapText: true, verticalAlignment: 'center' };
+  sheet.getRange('A15:X15').format.rowHeight = 32;
+  sheet.getRange('A1:X15').format.font = { name: 'Arial' };
   sheet.getRange('A1:A15').format.columnWidth = 15;
   sheet.getRange('B1:G15').format.columnWidth = 12;
   sheet.getRange('H1:H15').format.columnWidth = 3;
-  sheet.getRange('I1:T15').format.columnWidth = 12;
-  sheet.getRange('A2:T14').format.rowHeight = 23;
+  sheet.getRange('I1:X15').format.columnWidth = 12;
+  sheet.getRange('A2:X14').format.rowHeight = 23;
   sheet.freezePanes.freezeRows(3);
   sheet.freezePanes.freezeColumns(1);
 }
@@ -347,7 +363,7 @@ auditEntries.forEach((entry, index) => {
   audit.getRange(`J${row}`).formulas = [[`='计算底稿'!M${calcRow}`]];
   audit.getRange(`K${row}`).formulas = [[`='计算底稿'!N${calcRow}`]];
   const note = brand === '市场总计'
-    ? '全球总量取IDC公开表；中国总量取用户准确看板；海外为差值'
+    ? '全球总量取IDC公开表；中国总量取 IDC PRC 1125；海外为差值'
     : source.vendors[brand] !== undefined || extraCheckMap.has(`${brand}|${period}`)
       ? '全球绝对量已与IDC公开表逐项对齐'
       : '不在当期IDC公开Top 5绝对量表内，不声称为IDC直接值';
@@ -376,9 +392,9 @@ sources.getRange('A1:D1').format = titleStyle;
 sources.getRange('A3:D8').values = [
   ['项目','定义','校验方式','结论边界'],
   ['全球厂商','IDC公开Top 5表优先','公开的绝对量逐格匹配','未公开厂商只标估算/反推，不声称官方'],
-  ['中国厂商','用户确认准确看板底稿','原值保留不修改','本轮不用外部新闻替换'],
+  ['中国厂商','IDC PRC 1125','按品牌汇总智能手机出货',data.meta.note],
   ['海外厂商','全球出货 − 中国出货','每格使用Excel公式倒减','不是IDC直接披露的海外字段'],
-  ['季度全市场YoY','IDC当期公布的标题/总计YoY','直接保留官方值','25Q1/25Q2绝对量为后续重列，与当期YoY可能非同一数据版本'],
+  ['季度全市场YoY','优先采用 IDC 终值','无同版同比时按同期计算','2024 年采用原看板数据'],
   ['半年YoY','当期两季度合计/上年同期两季度合计−1','Excel公式计算','25H1涉及IDC历史重列，按公开可得对比值计算'],
 ];
 sources.getRange('A3:D3').format = blueHeader;
@@ -391,9 +407,9 @@ sources.getRange(`A11:D${10 + sourceRows.length}`).format = { borders: bodyBorde
 sources.getRange('A18:D22').values = [
   ['状态代码','含义','是否IDC直接绝对量','颜色'],
   ['IDC_FINAL / IDC_PRELIM / IDC_REVISED','IDC最终、初值或回溯重列','是（仅限公开表所列厂商）','白/蓝'],
-  ['IDC_YOY_DERIVED','按IDC官方全球同比反推','否','紫'],
+  ['IDC_VIA_MM','MacroMicro 转引 IDC','转引','白/蓝'],
   ['ESTIMATE','公开信息约束估算','否','橙'],
-  ['IDC_OLD_SCOPE','OPPO旧口径/非当前公开Top 5','不能按当前表直接复核','红'],
+  ['缺失值','未披露或缺少同口径基数','留空或以横线表示',''],
 ];
 sources.getRange('A18:D18').format = blueHeader;
 sources.getRange('A19:D22').format = { borders: bodyBorder, wrapText: true };
@@ -404,6 +420,48 @@ sources.getRange('C1:C22').format.columnWidth = 34;
 sources.getRange('D1:D22').format.columnWidth = 70;
 sources.freezePanes.freezeRows(1);
 
+const refs = [...data.sourceLedger.slice(7).map(s=>[s.period,s.label,'补充来源',s.url]),
+  ...Object.entries(data.regionSources).flatMap(([r,list])=>list.map(s=>[r,s.label,'区域参考',s.url]))];
+sources.getRange('A24:D24').values=[['区域或期间','资料','类别','URL']];
+sources.getRange('A24:D24').format=blueHeader;
+sources.getRange('A25:D'+(24+refs.length)).values=refs;
+sources.getRange('A25:D'+(24+refs.length)).format={borders:bodyBorder,wrapText:true,rowHeight:58};
+sources.getRange('A4:D22').format.rowHeight=52;
+calc.getRange('A2:P'+calcEndRow).format.rowHeight=55;
+audit.getRange('A2:L'+auditEndRow).format.rowHeight=55;
+const region = workbook.worksheets.add('区域市场');
+region.showGridLines=false;
+const regionalRows = [], formulas = [];
+for (const r of data.meta.regionOrder) for(const q of periods) {
+ const shares = data.regionBrandShare[q][r];
+ const mass = data.regionQuarterlyTotal[r][q];
+ const weight = data.regionWeights[r][q];
+ const keys = Object.keys(shares);
+ const anchor = regionalRows.length + 5;
+ for(const [i,b] of (keys.length?keys:['—']).entries()) {
+  const actual=data.regionBrandUnits[q][r][b];
+  const shared=shares[b]!=null;
+  const row=regionalRows.length+5;
+  regionalRows.push([r,q,i?null:mass,data.regionVolumeSource[r]+(data.regionVolumeEstimates[r]?.includes(q)?' 估算':''),b,shared?shares[b]/100:null,data.regionSource[r]+(data.regionEstimates[q][r].includes(b)?' 估算':''),i?null:weight,actual??null,actual!=null?'报告披露':shared&&weight?'按份额估算':'—']);
+  if(i && mass!=null) formulas.push(['C'+row,'=C'+anchor]);
+  if(weight && (i||weight===mass)) formulas.push(['H'+row, i?'=H'+anchor:'=C'+row]);
+  if(actual==null && shared && weight) formulas.push(['I'+row,'=H'+row+'*F'+row]);
+ }
+}
+const end=regionalRows.length+4;
+for(const [i,line] of ['区域智能手机出货与份额 · 单位为百万台',data.regionNotes,data.regionSupplement+' 区域总量按厂商重复展示，请勿跨行加总。'].entries()){
+ const cells=region.getRange('A'+(i+1)+':J'+(i+1));cells.merge();region.getRange('A'+(i+1)).values=[[line]];cells.format=i?{fill:'#EFF6FF',wrapText:true,rowHeight:38}:titleStyle;
+}
+region.getRange('A4:J4').values=[['市场','季度','总量 (M)','总量来源','厂商','出货份额','份额来源','同源总量 (M)','厂商出货 (M)','数量依据']];
+region.getRange('A4:J4').format=blueHeader;
+region.getRange('A5:J'+end).values=regionalRows;
+for(const [cell,expr] of formulas) region.getRange(cell).formulas=[[expr]];
+region.getRange('A5:J'+end).format={borders:bodyBorder,rowHeight:20};
+region.getRange('A1:J'+end).format.columnWidth=17;
+for(const col of ['D','G'])region.getRange(col+'1:'+col+end).format.columnWidth=23;
+for(const col of ['C','H','I'])region.getRange(col+'5:'+col+end).format.numberFormat='0.00';
+region.getRange('F5:F'+end).format.numberFormat='0.0%';
+region.freezePanes.freezeRows(4);
 const overview = await workbook.inspect({ kind: 'sheet', include: 'id,name', maxChars: 5000 });
 console.log(overview.ndjson || overview);
 const errorScan = await workbook.inspect({
@@ -416,12 +474,12 @@ const errorScan = await workbook.inspect({
 console.log(errorScan.ndjson || errorScan);
 
 const previewRanges = {
-  '全球厂商出货': 'A1:T15',
-  '中国厂商出货': 'A1:T15',
-  '海外厂商出货': 'A1:T15',
+  '全球厂商出货': 'A1:X15',
+  '中国厂商出货': 'A1:X15',
+  '海外厂商出货': 'A1:X15',
   '校验结果': `A1:L${auditEndRow}`,
   '计算底稿': `A1:P${calcEndRow}`,
-  '来源说明': 'A1:D22',
+  '来源说明': 'A1:D22', '区域市场':'A1:J13',
 };
 for (const [sheetName, range] of Object.entries(previewRanges)) {
   const preview = await workbook.render({ sheetName, range, scale: 1, format: 'png' });

@@ -1,0 +1,1952 @@
+{
+  "meta": {
+    "period": "2026Q3",
+    "lastUpdated": "2026-12-29",
+    "source": "IDC 全球季度表、IDC PRC 1125、MacroMicro、Omdia、Counterpoint、厂商公告及研报",
+    "caliber": "智能手机出货量",
+    "note": "海外按全球减中国大陆计算。传音海外按全球计。OPPO 含一加和 realme，vivo 含 iQOO，小米含 Redmi，华为仅计本品牌。",
+    "estimateNote": "† 含估算或反推。26Q3 荣耀按区域估算，传音采用中泰证券估算，华为按海外与大陆出货比例估算，相关海外同比留空。2024 年沿用历史数据，OPPO 与 2025 年合并范围不同。",
+    "quarters": [
+      "24Q1",
+      "24Q2",
+      "24Q3",
+      "24Q4",
+      "25Q1",
+      "25Q2",
+      "25Q3",
+      "25Q4",
+      "26Q1",
+      "26Q2",
+      "26Q3"
+    ],
+    "defaultPeriod": "26Q3",
+    "brandOrder": [
+      "Apple",
+      "Samsung",
+      "Xiaomi",
+      "Honor",
+      "vivo",
+      "OPPO",
+      "Huawei",
+      "Transsion"
+    ],
+    "regionOrder": [
+      "印度",
+      "东南亚",
+      "欧洲",
+      "美国",
+      "中东",
+      "非洲",
+      "拉美",
+      "日本"
+    ],
+    "brandColors": {
+      "Samsung": "#1428a0",
+      "Apple": "#a8a8a8",
+      "Xiaomi": "#ff8c00",
+      "vivo": "#1f8efa",
+      "OPPO": "#5cb85c",
+      "Honor": "#7dc8f7",
+      "Huawei": "#c8102e",
+      "Transsion": "#7c3aed"
+    },
+    "regionColors": {
+      "印度": "#f59e0b",
+      "东南亚": "#10b981",
+      "欧洲": "#3b82f6",
+      "拉美": "#ec4899",
+      "日本": "#64748b",
+      "美国": "#8b5cf6",
+      "中东": "#ef4444",
+      "非洲": "#0e7490"
+    },
+    "detailQuarters": [
+      "25Q1",
+      "25Q2",
+      "25Q3",
+      "25Q4",
+      "26Q1",
+      "26Q2",
+      "26Q3"
+    ]
+  },
+  "globalQuarterly": {
+    "24Q1": {
+      "total": 289.4,
+      "china": 69.3,
+      "yoy": 7.8,
+      "official": true
+    },
+    "24Q2": {
+      "total": 292.2,
+      "china": 71.8,
+      "yoy": 6.5,
+      "official": true
+    },
+    "24Q3": {
+      "total": 316.1,
+      "china": 68.8,
+      "yoy": 4.0,
+      "official": true
+    },
+    "24Q4": {
+      "total": 331.7,
+      "china": 76.4,
+      "yoy": 2.4,
+      "official": true
+    },
+    "25Q1": {
+      "total": 302.6,
+      "china": 71.364282,
+      "yoy": 4.6,
+      "official": false
+    },
+    "25Q2": {
+      "total": 298.3,
+      "china": 68.955847,
+      "yoy": 2.1,
+      "official": false
+    },
+    "25Q3": {
+      "total": 327.3,
+      "china": 68.469642,
+      "yoy": 3.5,
+      "official": false
+    },
+    "25Q4": {
+      "total": 336.9,
+      "china": 75.670067,
+      "yoy": 2.4,
+      "official": true
+    },
+    "26Q1": {
+      "total": 293.8,
+      "china": 68.376566,
+      "yoy": -2.9,
+      "official": true
+    },
+    "26Q2": {
+      "total": 276.3,
+      "china": 66.148746,
+      "yoy": -7.4,
+      "official": true
+    },
+    "26Q3": {
+      "total": 258.1,
+      "china": 58.082855,
+      "yoy": -21.2,
+      "official": true
+    }
+  },
+  "brandQuarterly": {
+    "Apple": {
+      "24Q1": 52.6,
+      "24Q2": 45.7,
+      "24Q3": 57.1,
+      "24Q4": 77.5,
+      "25Q1": 59.1,
+      "25Q2": 48.5,
+      "25Q3": 59.7,
+      "25Q4": 84.6,
+      "26Q1": 61.8,
+      "26Q2": 55.7,
+      "26Q3": 57.4
+    },
+    "Samsung": {
+      "24Q1": 60.2,
+      "24Q2": 53.8,
+      "24Q3": 57.7,
+      "24Q4": 51.7,
+      "25Q1": 60.6,
+      "25Q2": 58.0,
+      "25Q3": 61.4,
+      "25Q4": 61.2,
+      "26Q1": 62.4,
+      "26Q2": 62.7,
+      "26Q3": 57.8
+    },
+    "Xiaomi": {
+      "24Q1": 40.8,
+      "24Q2": 42.3,
+      "24Q3": 42.8,
+      "24Q4": 42.7,
+      "25Q1": 41.8,
+      "25Q2": 42.4,
+      "25Q3": 43.4,
+      "25Q4": 37.8,
+      "26Q1": 33.8,
+      "26Q2": 31.2,
+      "26Q3": 30.7
+    },
+    "Honor": {
+      "24Q1": 14.0,
+      "24Q2": 13.5,
+      "24Q3": 13.0,
+      "24Q4": 13.5,
+      "25Q1": 16.349079,
+      "25Q2": 16.209018,
+      "25Q3": 18.491382,
+      "25Q4": 20.77,
+      "26Q1": 20.42,
+      "26Q2": 15.068326,
+      "26Q3": 14.353052
+    },
+    "vivo": {
+      "24Q1": 21.3,
+      "24Q2": 25.9,
+      "24Q3": 27.0,
+      "24Q4": 27.1,
+      "25Q1": 22.7,
+      "25Q2": 26.3,
+      "25Q3": 27.9,
+      "25Q4": 27.0,
+      "26Q1": 21.2,
+      "26Q2": 21.2,
+      "26Q3": 19.2
+    },
+    "OPPO": {
+      "24Q1": 25.2,
+      "24Q2": 28.2,
+      "24Q3": 26.0,
+      "24Q4": 25.0,
+      "25Q1": 34.1,
+      "25Q2": 34.9,
+      "25Q3": 39.1,
+      "25Q4": 37.41,
+      "26Q1": 30.7,
+      "26Q2": 28.9,
+      "26Q3": 25.0
+    },
+    "Huawei": {
+      "24Q1": 14.9,
+      "24Q2": 16.2,
+      "24Q3": 13.8,
+      "24Q4": 15.6,
+      "25Q1": 13.279364,
+      "25Q2": 13.099729,
+      "25Q3": 10.911641,
+      "25Q4": 11.63,
+      "26Q1": 14.4,
+      "26Q2": 15.706575,
+      "26Q3": 12.827875
+    },
+    "Transsion": {
+      "24Q1": 28.5,
+      "24Q2": 25.5,
+      "24Q3": 25.7,
+      "24Q4": 25.4,
+      "25Q1": 22.3711,
+      "25Q2": 25.1,
+      "25Q3": 29.15,
+      "25Q4": 22.9426,
+      "26Q1": 19.975712,
+      "26Q2": 20.501388,
+      "26Q3": 13.0
+    }
+  },
+  "brandQuarterlyYoyOfficial": {
+    "Honor": {
+      "26Q1": 24.9
+    },
+    "Huawei": {
+      "26Q2": 19.9
+    },
+    "Transsion": {
+      "25Q2": -1.7
+    },
+    "OPPO": {
+      "26Q1": -9.9,
+      "26Q2": -17.1,
+      "26Q3": -36
+    },
+    "vivo": {
+      "25Q4": -0.5,
+      "26Q1": -6.9,
+      "26Q2": -19.6,
+      "26Q3": -31.2
+    },
+    "Apple": {
+      "25Q4": 8.6,
+      "26Q1": 4.4,
+      "26Q2": 14.9,
+      "26Q3": -3.9
+    },
+    "Samsung": {
+      "25Q4": 18.3,
+      "26Q1": 2.9,
+      "26Q2": 8.1,
+      "26Q3": -5.8
+    },
+    "Xiaomi": {
+      "25Q4": -11.5,
+      "26Q1": -19.1,
+      "26Q2": -26.4,
+      "26Q3": -29.2
+    }
+  },
+  "brandQuarterlyStatus": {
+    "Apple": {
+      "25Q1": "IDC_REVISED",
+      "25Q2": "IDC_REVISED",
+      "25Q3": "IDC_REVISED",
+      "25Q4": "IDC_FINAL",
+      "26Q1": "IDC_FINAL",
+      "26Q2": "IDC_FINAL",
+      "26Q3": "IDC_FINAL"
+    },
+    "Samsung": {
+      "25Q1": "IDC_REVISED",
+      "25Q2": "IDC_REVISED",
+      "25Q3": "IDC_REVISED",
+      "25Q4": "IDC_FINAL",
+      "26Q1": "IDC_FINAL",
+      "26Q2": "IDC_FINAL",
+      "26Q3": "IDC_FINAL"
+    },
+    "Xiaomi": {
+      "25Q1": "IDC_REVISED",
+      "25Q2": "IDC_REVISED",
+      "25Q3": "IDC_REVISED",
+      "25Q4": "IDC_FINAL",
+      "26Q1": "IDC_FINAL",
+      "26Q2": "IDC_FINAL",
+      "26Q3": "IDC_FINAL"
+    },
+    "Honor": {
+      "25Q1": "ESTIMATE",
+      "25Q2": "ESTIMATE",
+      "25Q3": "ESTIMATE",
+      "25Q4": "ESTIMATE",
+      "26Q1": "IDC_VIA_MM",
+      "26Q2": "ESTIMATE",
+      "26Q3": "ESTIMATE"
+    },
+    "vivo": {
+      "25Q1": "IDC_REVISED",
+      "25Q2": "IDC_REVISED",
+      "25Q3": "IDC_REVISED",
+      "25Q4": "IDC_FINAL",
+      "26Q1": "IDC_FINAL",
+      "26Q2": "IDC_FINAL",
+      "26Q3": "IDC_FINAL"
+    },
+    "OPPO": {
+      "25Q1": "IDC_REVISED",
+      "25Q2": "IDC_REVISED",
+      "25Q3": "IDC_REVISED",
+      "25Q4": "ESTIMATE",
+      "26Q1": "IDC_FINAL",
+      "26Q2": "IDC_FINAL",
+      "26Q3": "IDC_FINAL"
+    },
+    "Huawei": {
+      "25Q1": "ESTIMATE",
+      "25Q2": "ESTIMATE",
+      "25Q3": "ESTIMATE",
+      "25Q4": "ESTIMATE",
+      "26Q1": "IDC_VIA_MM",
+      "26Q2": "ESTIMATE",
+      "26Q3": "ESTIMATE"
+    },
+    "Transsion": {
+      "25Q1": "ESTIMATE",
+      "25Q2": "IDC_PRELIM",
+      "25Q3": "IDC_VIA_MM",
+      "25Q4": "ESTIMATE",
+      "26Q1": "ESTIMATE",
+      "26Q2": "ESTIMATE",
+      "26Q3": "ESTIMATE"
+    }
+  },
+  "sourceLedger": [
+    {
+      "period": "25Q1",
+      "label": "IDC 26Q1 同期重列",
+      "url": "https://www.itechguides.com/global-smartphone-shipments-fell-2-9-in-q1-2026-ending-a-growth-streak/"
+    },
+    {
+      "period": "25Q2",
+      "label": "IDC 26Q2 同期重列",
+      "url": "https://www.idc.com/tech-market-trends/smartphone-market-share/quarterly-market-share/"
+    },
+    {
+      "period": "25Q3",
+      "label": "IDC 26Q3 同期重列",
+      "url": "https://www.idc.com/tech-market-trends/smartphone-market-share/"
+    },
+    {
+      "period": "25Q4",
+      "label": "IDC 25Q4 终值存档，OPPO 另加 realme",
+      "url": "https://www.scribd.com/document/1023502313/IDC-Smartphone-Market-Insights-2024-2025"
+    },
+    {
+      "period": "26Q1",
+      "label": "IDC 26Q1 终值转引",
+      "url": "https://www.itechguides.com/global-smartphone-shipments-fell-2-9-in-q1-2026-ending-a-growth-streak/"
+    },
+    {
+      "period": "26Q2",
+      "label": "IDC 26Q2 终值",
+      "url": "https://www.idc.com/tech-market-trends/smartphone-market-share/quarterly-market-share/"
+    },
+    {
+      "period": "26Q3",
+      "label": "IDC 26Q3 终值",
+      "url": "https://www.idc.com/tech-market-trends/smartphone-market-share/"
+    },
+    {
+      "period": "补充",
+      "label": "MacroMicro · IDC 各品牌季度出货",
+      "url": "https://www.macromicro.me/charts/112368/world-smartphone-shipments-accumulated-by-brand"
+    },
+    {
+      "period": "补充",
+      "label": "荣耀 · 26H1 全球出货增速",
+      "url": "https://www.honor.com/cn/news/honor-6th-anniversary-2026/"
+    },
+    {
+      "period": "补充",
+      "label": "传音 · 26H1 半年报第 11 页",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-18/1225476410.PDF#page=11"
+    },
+    {
+      "period": "补充",
+      "label": "中泰证券 · 传音 26Q3",
+      "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/846948840168/index.phtml"
+    },
+    {
+      "period": "补充",
+      "label": "Omdia · 荣耀海外出货图 1",
+      "url": "https://omdia.tech.informa.com/-/media/tech/omdia/assetfamily/2026/01/15/honor-expands-overseas-in-2025-scale-portfolio-and-regional-dynamics/exported/honor-expands-overseas-in-2025-scale-portfolio-and-regional-dynamics-pdf.pdf?rev=81eec1bec2d148afb113cea5dfab6ac4&sc_lang=en#page=2"
+    },
+    {
+      "period": "小米",
+      "label": "小米集团 26Q3 业绩公告",
+      "url": "https://xiaomi.gcs-web.com/static-files/3d372aaa-8ff8-4e33-ba01-68c8d7975a0b#page=5"
+    }
+  ],
+  "brandChinaQuarterly": {
+    "Apple": {
+      "24Q1": 10.79,
+      "24Q2": 9.72,
+      "24Q3": 10.72,
+      "24Q4": 13.19,
+      "25Q1": 9.813082,
+      "25Q2": 9.589446,
+      "25Q3": 10.789876,
+      "25Q4": 16.020867,
+      "26Q1": 12.776521,
+      "26Q2": 12.159274,
+      "26Q3": 10.366667
+    },
+    "Samsung": {
+      "24Q1": 0.5,
+      "24Q2": 0.5,
+      "24Q3": 0.5,
+      "24Q4": 0.4,
+      "25Q1": 0.38657,
+      "25Q2": 0.247511,
+      "25Q3": 0.382088,
+      "25Q4": 0.193477,
+      "26Q1": 0.223127,
+      "26Q2": 0.101806,
+      "26Q3": 0.212237
+    },
+    "Xiaomi": {
+      "24Q1": 9.54,
+      "24Q2": 10.09,
+      "24Q3": 10.21,
+      "24Q4": 12.2,
+      "25Q1": 13.341491,
+      "25Q2": 10.437532,
+      "25Q3": 10.046946,
+      "25Q4": 10.024561,
+      "26Q1": 8.59695,
+      "26Q2": 8.176099,
+      "26Q3": 8.00003
+    },
+    "Honor": {
+      "24Q1": 11.83,
+      "24Q2": 10.36,
+      "24Q3": 10.04,
+      "24Q4": 10.54,
+      "25Q1": 9.039927,
+      "25Q2": 8.209018,
+      "25Q3": 9.891382,
+      "25Q4": 9.880583,
+      "26Q1": 8.855986,
+      "26Q2": 7.430714,
+      "26Q3": 7.50105
+    },
+    "vivo": {
+      "24Q1": 10.11,
+      "24Q2": 13.26,
+      "24Q3": 12.81,
+      "24Q4": 13.16,
+      "25Q1": 10.343633,
+      "25Q2": 11.919036,
+      "25Q3": 11.807829,
+      "25Q4": 12.027676,
+      "26Q1": 10.45682,
+      "26Q2": 10.566225,
+      "26Q3": 8.868599
+    },
+    "OPPO": {
+      "24Q1": 11.7,
+      "24Q2": 12.17,
+      "24Q3": 10.77,
+      "24Q4": 11.39,
+      "25Q1": 11.986017,
+      "25Q2": 11.734863,
+      "25Q3": 10.864492,
+      "25Q4": 12.559305,
+      "26Q1": 11.011933,
+      "26Q2": 10.591858,
+      "26Q3": 8.952314
+    },
+    "Huawei": {
+      "24Q1": 13.52,
+      "24Q2": 14.8,
+      "24Q3": 12.45,
+      "24Q4": 14.13,
+      "25Q1": 12.661536,
+      "25Q2": 12.490258,
+      "25Q3": 10.403972,
+      "25Q4": 11.134972,
+      "26Q1": 13.683971,
+      "26Q2": 14.815728,
+      "26Q3": 12.231053
+    },
+    "Transsion": {
+      "24Q1": 0.1,
+      "24Q2": 0.1,
+      "24Q3": 0.1,
+      "24Q4": 0.1,
+      "25Q1": 0.0,
+      "25Q2": 0.0,
+      "25Q3": 0.0,
+      "25Q4": 0.0,
+      "26Q1": 0.0,
+      "26Q2": 0.0,
+      "26Q3": 0.0
+    }
+  },
+  "regionQuarterlyTotal": {
+    "印度": {
+      "25Q1": 32.33,
+      "25Q2": 37.35,
+      "25Q3": 47.98,
+      "25Q4": 34.0,
+      "26Q1": 31.0,
+      "26Q2": 33.2,
+      "26Q3": 36.8
+    },
+    "东南亚": {
+      "25Q1": 23.7,
+      "25Q2": 25.0,
+      "25Q3": 25.6,
+      "25Q4": 25.8,
+      "26Q1": 21.6,
+      "26Q2": 19.3,
+      "26Q3": 16.5
+    },
+    "欧洲": {
+      "25Q1": null,
+      "25Q2": 38.89,
+      "25Q3": null,
+      "25Q4": null,
+      "26Q1": null,
+      "26Q2": 35.0,
+      "26Q3": null
+    },
+    "美国": {
+      "25Q1": 34.2,
+      "25Q2": 27.1,
+      "25Q3": null,
+      "25Q4": null,
+      "26Q1": 33.4,
+      "26Q2": null,
+      "26Q3": null
+    },
+    "中东": {
+      "25Q1": 11.7,
+      "25Q2": 13.1,
+      "25Q3": 15.1,
+      "25Q4": 14.9,
+      "26Q1": 11.0,
+      "26Q2": 10.6,
+      "26Q3": 10.7
+    },
+    "非洲": {
+      "25Q1": 19.4,
+      "25Q2": 19.2,
+      "25Q3": 22.8,
+      "25Q4": 23.1,
+      "26Q1": 19.9,
+      "26Q2": 17.8,
+      "26Q3": 13.7
+    },
+    "拉美": {
+      "25Q1": 33.7,
+      "25Q2": 34.3,
+      "25Q3": 35.2,
+      "25Q4": 37.3,
+      "26Q1": 34.8,
+      "26Q2": 30.3,
+      "26Q3": 26.2
+    },
+    "日本": {
+      "25Q1": 8.98,
+      "25Q2": null,
+      "25Q3": null,
+      "25Q4": null,
+      "26Q1": null,
+      "26Q2": null,
+      "26Q3": null
+    }
+  },
+  "regionBrandShare": {
+    "25Q1": {
+      "印度": {
+        "Samsung": 16.0,
+        "vivo": 20.0,
+        "OPPO": 12.0,
+        "Xiaomi": 12.0,
+        "Apple": 10.0
+      },
+      "东南亚": {
+        "Samsung": 19.0,
+        "Xiaomi": 18.0,
+        "Transsion": 16.0,
+        "OPPO": 21.0,
+        "vivo": 12.0
+      },
+      "欧洲": {
+        "Samsung": 32.0,
+        "Apple": 26.0,
+        "Xiaomi": 18.0,
+        "OPPO": 6.0,
+        "Honor": 4.0
+      },
+      "美国": {
+        "Apple": 57.0,
+        "Samsung": 25.0,
+        "Motorola": 11.0,
+        "Google": 2.0,
+        "其他": 5.0
+      },
+      "中东": {
+        "Samsung": 32.0,
+        "Xiaomi": 14.0,
+        "Apple": 11.0,
+        "Honor": 10.0,
+        "Transsion": 16.0
+      },
+      "非洲": {
+        "Transsion": 47.0,
+        "Samsung": 21.0,
+        "Xiaomi": 13.0,
+        "Honor": 3.0,
+        "OPPO": 3.0
+      },
+      "拉美": {
+        "Samsung": 35.0,
+        "Xiaomi": 17.0,
+        "Motorola": 15.0,
+        "Honor": 8.0,
+        "Apple": 4.0,
+        "Transsion": 6.2
+      },
+      "日本": {
+        "Apple": 54.1
+      }
+    },
+    "25Q2": {
+      "印度": {
+        "Samsung": 16.0,
+        "vivo": 21.0,
+        "OPPO": 13.0,
+        "Xiaomi": 13.0,
+        "Apple": 8.0,
+        "realme": 9.0
+      },
+      "东南亚": {
+        "Samsung": 17.0,
+        "Xiaomi": 19.0,
+        "Transsion": 18.0,
+        "OPPO": 21.0,
+        "vivo": 11.0
+      },
+      "欧洲": {
+        "Samsung": 31.0,
+        "Apple": 25.0,
+        "Xiaomi": 19.0,
+        "OPPO": 6.0,
+        "Honor": 4.0
+      },
+      "美国": {
+        "Apple": 54.0,
+        "Samsung": 27.0,
+        "Motorola": 12.0,
+        "Google": 2.0,
+        "其他": 5.0
+      },
+      "中东": {
+        "Samsung": 34.0,
+        "Xiaomi": 17.0,
+        "Apple": 8.0,
+        "Honor": 10.0,
+        "Transsion": 15.0
+      },
+      "非洲": {
+        "Transsion": 51.0,
+        "Samsung": 18.0,
+        "Xiaomi": 14.0,
+        "Honor": 4.0,
+        "OPPO": 4.0
+      },
+      "拉美": {
+        "Samsung": 32.0,
+        "Xiaomi": 20.0,
+        "Motorola": 15.0,
+        "Honor": 8.0,
+        "Transsion": 7.0
+      },
+      "日本": {}
+    },
+    "25Q3": {
+      "印度": {
+        "Samsung": 14.0,
+        "vivo": 20.0,
+        "OPPO": 13.0,
+        "Xiaomi": 13.0,
+        "Apple": 10.0
+      },
+      "东南亚": {
+        "Samsung": 18.0,
+        "Xiaomi": 17.0,
+        "Transsion": 18.0,
+        "OPPO": 23.0,
+        "Apple": 7.0
+      },
+      "欧洲": {
+        "Samsung": 30.0,
+        "Apple": 27.0,
+        "Xiaomi": 19.0,
+        "OPPO": 6.0,
+        "Honor": 5.0
+      },
+      "美国": {
+        "Apple": 50.0,
+        "Samsung": 24.0,
+        "Motorola": 12.0,
+        "Google": 7.0,
+        "其他": 7.0
+      },
+      "中东": {
+        "Samsung": 34.0,
+        "Xiaomi": 15.0,
+        "Apple": 9.0,
+        "Honor": 10.0,
+        "Transsion": 18.0
+      },
+      "非洲": {
+        "Transsion": 51.0,
+        "Samsung": 15.0,
+        "Xiaomi": 13.0,
+        "Honor": 4.0,
+        "OPPO": 7.0
+      },
+      "拉美": {
+        "Samsung": 33.0,
+        "Xiaomi": 18.0,
+        "Motorola": 15.0,
+        "Honor": 8.0,
+        "Apple": 4.0,
+        "Transsion": 7.0
+      },
+      "日本": {}
+    },
+    "25Q4": {
+      "印度": {
+        "Samsung": 14.0,
+        "vivo": 23.0,
+        "OPPO": 13.0,
+        "Xiaomi": 12.0,
+        "Apple": 11.0
+      },
+      "东南亚": {
+        "Samsung": 17.0,
+        "Xiaomi": 15.0,
+        "Transsion": 14.0,
+        "OPPO": 16.0,
+        "vivo": 13.0
+      },
+      "欧洲": {
+        "Samsung": 29.0,
+        "Apple": 33.0,
+        "Xiaomi": 16.0,
+        "Honor": 4.0,
+        "realme": 3.0
+      },
+      "美国": {
+        "Apple": 67.0,
+        "Samsung": 17.0,
+        "Motorola": 10.0,
+        "Google": 3.0,
+        "其他": 3.0
+      },
+      "中东": {
+        "Samsung": 36.0,
+        "Xiaomi": 12.0,
+        "Apple": 14.0,
+        "Honor": 13.0,
+        "Transsion": 12.0
+      },
+      "非洲": {
+        "Transsion": 44.0,
+        "Samsung": 20.0,
+        "Xiaomi": 11.0,
+        "Honor": 5.0,
+        "OPPO": 4.0
+      },
+      "拉美": {
+        "Samsung": 33.0,
+        "Xiaomi": 15.0,
+        "Motorola": 16.0,
+        "Honor": 9.0,
+        "Apple": 7.0,
+        "Transsion": 5.1
+      },
+      "日本": {}
+    },
+    "26Q1": {
+      "印度": {
+        "Samsung": 16.0,
+        "vivo": 20.0,
+        "OPPO": 15.0,
+        "Xiaomi": 12.0,
+        "Apple": 9.0
+      },
+      "东南亚": {
+        "Samsung": 21.0,
+        "Xiaomi": 17.0,
+        "Transsion": 16.0,
+        "OPPO": 20.0,
+        "vivo": 9.0
+      },
+      "欧洲": {
+        "Samsung": 30.0,
+        "Apple": 30.0,
+        "Xiaomi": 17.0,
+        "OPPO": 6.0,
+        "Honor": 4.0
+      },
+      "美国": {
+        "Apple": 58.0,
+        "Samsung": 26.0,
+        "Motorola": 10.0,
+        "Google": 3.0,
+        "其他": 3.0
+      },
+      "中东": {
+        "Samsung": 34.0,
+        "Xiaomi": 11.0,
+        "Apple": 11.0,
+        "Honor": 18.0,
+        "Transsion": 12.0
+      },
+      "非洲": {
+        "Transsion": 47.0,
+        "Samsung": 20.0,
+        "Xiaomi": 9.0,
+        "Honor": 7.0,
+        "OPPO": 6.0
+      },
+      "拉美": {
+        "Samsung": 37.0,
+        "Xiaomi": 17.0,
+        "Motorola": 14.0,
+        "Honor": 10.0,
+        "Apple": 5.0,
+        "Transsion": 5.0,
+        "OPPO": 5.0,
+        "vivo": 1.0
+      },
+      "日本": {}
+    },
+    "26Q2": {
+      "印度": {
+        "Samsung": 17.0,
+        "vivo": 18.0,
+        "OPPO": 14.0,
+        "Xiaomi": 13.0,
+        "Apple": 10.0
+      },
+      "东南亚": {
+        "Samsung": 20.0,
+        "Xiaomi": 19.0,
+        "Transsion": 18.0,
+        "OPPO": 16.0,
+        "vivo": 11.0
+      },
+      "欧洲": {
+        "Samsung": 34.0,
+        "Apple": 34.0,
+        "Xiaomi": 15.0,
+        "OPPO": 4.0,
+        "Honor": 3.0
+      },
+      "美国": {
+        "Apple": 54.0,
+        "Samsung": 30.0,
+        "Motorola": 11.0,
+        "Google": 3.0,
+        "其他": 3.0
+      },
+      "中东": {
+        "Samsung": 39.0,
+        "Xiaomi": 11.0,
+        "Apple": 11.0,
+        "Honor": 13.0,
+        "Transsion": 11.0
+      },
+      "非洲": {
+        "Transsion": 47.0,
+        "Samsung": 22.0,
+        "Xiaomi": 11.0,
+        "Honor": 5.0,
+        "OPPO": 5.0
+      },
+      "拉美": {
+        "Samsung": 39.0,
+        "Xiaomi": 16.0,
+        "Motorola": 14.0,
+        "Honor": 6.5,
+        "Transsion": 6.4
+      },
+      "日本": {}
+    },
+    "26Q3": {
+      "印度": {
+        "Samsung": 19.0,
+        "vivo": 18.0,
+        "OPPO": 14.0,
+        "Xiaomi": 13.0,
+        "Apple": 11.0
+      },
+      "东南亚": {
+        "Samsung": 23.0,
+        "Xiaomi": 20.0,
+        "Transsion": 16.0,
+        "OPPO": 13.0,
+        "Apple": 11.0
+      },
+      "欧洲": {
+        "Samsung": 35.0,
+        "Apple": 31.0,
+        "Xiaomi": 15.0,
+        "OPPO": 4.0,
+        "Honor": 3.0
+      },
+      "美国": {
+        "Apple": 57.0,
+        "Samsung": 25.0,
+        "Motorola": 8.0,
+        "Google": 6.0,
+        "其他": 3.0
+      },
+      "中东": {
+        "Samsung": 45.0,
+        "Xiaomi": 12.0,
+        "Apple": 12.0,
+        "Honor": 11.0,
+        "Transsion": 9.0
+      },
+      "非洲": {
+        "Transsion": 48.0,
+        "Samsung": 23.0,
+        "Xiaomi": 11.0,
+        "Honor": 6.0,
+        "OPPO": 3.0
+      },
+      "拉美": {
+        "Samsung": 41.0,
+        "Xiaomi": 17.0,
+        "Motorola": 15.0,
+        "Honor": 8.0,
+        "Apple": 6.0
+      },
+      "日本": {}
+    }
+  },
+  "brandRegionShare": {
+    "25Q1": {
+      "Honor": {
+        "欧洲": 4.0,
+        "中东": 10.0,
+        "非洲": 3.0,
+        "拉美": 8.0
+      },
+      "Huawei": {},
+      "Transsion": {
+        "东南亚": 16.0,
+        "中东": 16.0,
+        "非洲": 47.0,
+        "拉美": 6.2
+      },
+      "OPPO": {
+        "印度": 12.0,
+        "东南亚": 21.0,
+        "欧洲": 6.0,
+        "非洲": 3.0
+      },
+      "vivo": {
+        "印度": 20.0,
+        "东南亚": 12.0
+      },
+      "Apple": {
+        "印度": 10.0,
+        "欧洲": 26.0,
+        "美国": 57.0,
+        "中东": 11.0,
+        "拉美": 4.0,
+        "日本": 54.1
+      },
+      "Samsung": {
+        "印度": 16.0,
+        "东南亚": 19.0,
+        "欧洲": 32.0,
+        "美国": 25.0,
+        "中东": 32.0,
+        "非洲": 21.0,
+        "拉美": 35.0
+      },
+      "Xiaomi": {
+        "印度": 12.0,
+        "东南亚": 18.0,
+        "欧洲": 18.0,
+        "中东": 14.0,
+        "非洲": 13.0,
+        "拉美": 17.0
+      }
+    },
+    "25Q2": {
+      "Honor": {
+        "欧洲": 4.0,
+        "中东": 10.0,
+        "非洲": 4.0,
+        "拉美": 8.0
+      },
+      "Huawei": {},
+      "Transsion": {
+        "东南亚": 18.0,
+        "中东": 15.0,
+        "非洲": 51.0,
+        "拉美": 7.0
+      },
+      "OPPO": {
+        "印度": 13.0,
+        "东南亚": 21.0,
+        "欧洲": 6.0,
+        "非洲": 4.0
+      },
+      "vivo": {
+        "印度": 21.0,
+        "东南亚": 11.0
+      },
+      "Apple": {
+        "印度": 8.0,
+        "欧洲": 25.0,
+        "美国": 54.0,
+        "中东": 8.0
+      },
+      "Samsung": {
+        "印度": 16.0,
+        "东南亚": 17.0,
+        "欧洲": 31.0,
+        "美国": 27.0,
+        "中东": 34.0,
+        "非洲": 18.0,
+        "拉美": 32.0
+      },
+      "Xiaomi": {
+        "印度": 13.0,
+        "东南亚": 19.0,
+        "欧洲": 19.0,
+        "中东": 17.0,
+        "非洲": 14.0,
+        "拉美": 20.0
+      }
+    },
+    "25Q3": {
+      "Honor": {
+        "欧洲": 5.0,
+        "中东": 10.0,
+        "非洲": 4.0,
+        "拉美": 8.0
+      },
+      "Huawei": {},
+      "Transsion": {
+        "东南亚": 18.0,
+        "中东": 18.0,
+        "非洲": 51.0,
+        "拉美": 7.0
+      },
+      "OPPO": {
+        "印度": 13.0,
+        "东南亚": 23.0,
+        "欧洲": 6.0,
+        "非洲": 7.0
+      },
+      "vivo": {
+        "印度": 20.0
+      },
+      "Apple": {
+        "印度": 10.0,
+        "东南亚": 7.0,
+        "欧洲": 27.0,
+        "美国": 50.0,
+        "中东": 9.0,
+        "拉美": 4.0
+      },
+      "Samsung": {
+        "印度": 14.0,
+        "东南亚": 18.0,
+        "欧洲": 30.0,
+        "美国": 24.0,
+        "中东": 34.0,
+        "非洲": 15.0,
+        "拉美": 33.0
+      },
+      "Xiaomi": {
+        "印度": 13.0,
+        "东南亚": 17.0,
+        "欧洲": 19.0,
+        "中东": 15.0,
+        "非洲": 13.0,
+        "拉美": 18.0
+      }
+    },
+    "25Q4": {
+      "Honor": {
+        "欧洲": 4.0,
+        "中东": 13.0,
+        "非洲": 5.0,
+        "拉美": 9.0
+      },
+      "Huawei": {},
+      "Transsion": {
+        "东南亚": 14.0,
+        "中东": 12.0,
+        "非洲": 44.0,
+        "拉美": 5.1
+      },
+      "OPPO": {
+        "印度": 13.0,
+        "东南亚": 16.0,
+        "非洲": 4.0
+      },
+      "vivo": {
+        "印度": 23.0,
+        "东南亚": 13.0
+      },
+      "Apple": {
+        "印度": 11.0,
+        "欧洲": 33.0,
+        "美国": 67.0,
+        "中东": 14.0,
+        "拉美": 7.0
+      },
+      "Samsung": {
+        "印度": 14.0,
+        "东南亚": 17.0,
+        "欧洲": 29.0,
+        "美国": 17.0,
+        "中东": 36.0,
+        "非洲": 20.0,
+        "拉美": 33.0
+      },
+      "Xiaomi": {
+        "印度": 12.0,
+        "东南亚": 15.0,
+        "欧洲": 16.0,
+        "中东": 12.0,
+        "非洲": 11.0,
+        "拉美": 15.0
+      }
+    },
+    "26Q1": {
+      "Honor": {
+        "欧洲": 4.0,
+        "中东": 18.0,
+        "非洲": 7.0,
+        "拉美": 10.0
+      },
+      "Huawei": {},
+      "Transsion": {
+        "东南亚": 16.0,
+        "中东": 12.0,
+        "非洲": 47.0,
+        "拉美": 5.0
+      },
+      "OPPO": {
+        "印度": 15.0,
+        "东南亚": 20.0,
+        "欧洲": 6.0,
+        "非洲": 6.0,
+        "拉美": 5.0
+      },
+      "vivo": {
+        "印度": 20.0,
+        "东南亚": 9.0,
+        "拉美": 1.0
+      },
+      "Apple": {
+        "印度": 9.0,
+        "欧洲": 30.0,
+        "美国": 58.0,
+        "中东": 11.0,
+        "拉美": 5.0
+      },
+      "Samsung": {
+        "印度": 16.0,
+        "东南亚": 21.0,
+        "欧洲": 30.0,
+        "美国": 26.0,
+        "中东": 34.0,
+        "非洲": 20.0,
+        "拉美": 37.0
+      },
+      "Xiaomi": {
+        "印度": 12.0,
+        "东南亚": 17.0,
+        "欧洲": 17.0,
+        "中东": 11.0,
+        "非洲": 9.0,
+        "拉美": 17.0
+      }
+    },
+    "26Q2": {
+      "Honor": {
+        "欧洲": 3.0,
+        "中东": 13.0,
+        "非洲": 5.0,
+        "拉美": 6.5
+      },
+      "Huawei": {},
+      "Transsion": {
+        "东南亚": 18.0,
+        "中东": 11.0,
+        "非洲": 47.0,
+        "拉美": 6.4
+      },
+      "OPPO": {
+        "印度": 14.0,
+        "东南亚": 16.0,
+        "欧洲": 4.0,
+        "非洲": 5.0
+      },
+      "vivo": {
+        "印度": 18.0,
+        "东南亚": 11.0
+      },
+      "Apple": {
+        "印度": 10.0,
+        "欧洲": 34.0,
+        "美国": 54.0,
+        "中东": 11.0
+      },
+      "Samsung": {
+        "印度": 17.0,
+        "东南亚": 20.0,
+        "欧洲": 34.0,
+        "美国": 30.0,
+        "中东": 39.0,
+        "非洲": 22.0,
+        "拉美": 39.0
+      },
+      "Xiaomi": {
+        "印度": 13.0,
+        "东南亚": 19.0,
+        "欧洲": 15.0,
+        "中东": 11.0,
+        "非洲": 11.0,
+        "拉美": 16.0
+      }
+    },
+    "26Q3": {
+      "Honor": {
+        "欧洲": 3.0,
+        "中东": 11.0,
+        "非洲": 6.0,
+        "拉美": 8.0
+      },
+      "Huawei": {},
+      "Transsion": {
+        "东南亚": 16.0,
+        "中东": 9.0,
+        "非洲": 48.0
+      },
+      "OPPO": {
+        "印度": 14.0,
+        "东南亚": 13.0,
+        "欧洲": 4.0,
+        "非洲": 3.0
+      },
+      "vivo": {
+        "印度": 18.0
+      },
+      "Apple": {
+        "印度": 11.0,
+        "东南亚": 11.0,
+        "欧洲": 31.0,
+        "美国": 57.0,
+        "中东": 12.0,
+        "拉美": 6.0
+      },
+      "Samsung": {
+        "印度": 19.0,
+        "东南亚": 23.0,
+        "欧洲": 35.0,
+        "美国": 25.0,
+        "中东": 45.0,
+        "非洲": 23.0,
+        "拉美": 41.0
+      },
+      "Xiaomi": {
+        "印度": 13.0,
+        "东南亚": 20.0,
+        "欧洲": 15.0,
+        "中东": 12.0,
+        "非洲": 11.0,
+        "拉美": 17.0
+      }
+    }
+  },
+  "brandMethods": {
+    "Honor": {
+      "25Q1": "按 26Q1 全球量及 IDC 同比 +24.9% 反推",
+      "25Q2": "Omdia 海外出货读图",
+      "25Q3": "Omdia 海外出货读图",
+      "25Q4": "MacroMicro 前值，季度待核",
+      "26Q1": "MacroMicro 转引 IDC",
+      "26Q2": "按 26H1 全球同比 +9% 倒推",
+      "26Q3": "拉美、中东、非洲合计 410 万台，欧洲约 43 万台，其余市场按上年约 232 万台估算"
+    },
+    "Huawei": {
+      "25Q1": "固定海外与大陆比例，低可信度",
+      "25Q2": "固定海外与大陆比例，低可信度",
+      "25Q3": "固定海外与大陆比例，低可信度",
+      "25Q4": "MacroMicro 前值，季度待核",
+      "26Q1": "MacroMicro 转引 IDC",
+      "26Q2": "IDC 全球同比 +19.9% 乘估算基数",
+      "26Q3": "按大陆出货的 4.88% 估算海外，仅供规模参考"
+    },
+    "Transsion": {
+      "25Q1": "25H1 智能机份额反推",
+      "25Q2": "IDC 单季表",
+      "25Q3": "MacroMicro 转引 IDC",
+      "25Q4": "2025 年智能机份额反推",
+      "26Q1": "26H1 份额反推后按研报分季",
+      "26Q2": "26H1 份额反推后按研报分季",
+      "26Q3": "中泰证券估算 1,300 万台，按上半年区域结构推算约 1,520 万台"
+    },
+    "OPPO": {
+      "25Q1": "项目留存的 IDC 26Q1 同期列",
+      "25Q2": "IDC 26Q2 同期列",
+      "25Q3": "IDC 26Q3 同期列",
+      "25Q4": "IDC 终值（存档）加 MacroMicro 的 realme 单季量",
+      "26Q1": "项目留存的 IDC 终值",
+      "26Q2": "IDC 终值",
+      "26Q3": "IDC 终值"
+    },
+    "vivo": {
+      "25Q1": "项目留存的 IDC 26Q1 同期列",
+      "25Q2": "IDC 26Q2 同期列",
+      "25Q3": "IDC 26Q3 同期列",
+      "25Q4": "IDC 终值（存档）",
+      "26Q1": "项目留存的 IDC 终值",
+      "26Q2": "IDC 终值",
+      "26Q3": "IDC 终值"
+    },
+    "Apple": {
+      "25Q1": "项目留存的 IDC 26Q1 同期列",
+      "25Q2": "IDC 26Q2 同期列",
+      "25Q3": "IDC 26Q3 同期列",
+      "25Q4": "IDC 终值（存档），初值上调 330",
+      "26Q1": "项目留存的 IDC 终值",
+      "26Q2": "IDC 终值",
+      "26Q3": "IDC 终值"
+    },
+    "Samsung": {
+      "25Q1": "项目留存的 IDC 26Q1 同期列",
+      "25Q2": "IDC 26Q2 同期列",
+      "25Q3": "IDC 26Q3 同期列",
+      "25Q4": "IDC 终值（存档）",
+      "26Q1": "项目留存的 IDC 终值",
+      "26Q2": "IDC 终值",
+      "26Q3": "IDC 终值"
+    },
+    "Xiaomi": {
+      "25Q1": "项目留存的 IDC 26Q1 同期列",
+      "25Q2": "IDC 26Q2 同期列",
+      "25Q3": "IDC 26Q3 同期列",
+      "25Q4": "IDC 终值（存档）",
+      "26Q1": "项目留存的 IDC 终值",
+      "26Q2": "IDC 终值",
+      "26Q3": "IDC 终值"
+    }
+  },
+  "regionWeights": {
+    "印度": {
+      "25Q1": 32.4,
+      "25Q2": 39.0,
+      "25Q3": 48.4,
+      "25Q4": 34.5,
+      "26Q1": 30.9,
+      "26Q2": 33.9,
+      "26Q3": 35.8
+    },
+    "东南亚": {
+      "25Q1": 23.7,
+      "25Q2": 25.0,
+      "25Q3": 25.6,
+      "25Q4": 25.8,
+      "26Q1": 21.6,
+      "26Q2": 19.3,
+      "26Q3": 16.5
+    },
+    "欧洲": {
+      "25Q1": null,
+      "25Q2": 38.89,
+      "25Q3": null,
+      "25Q4": null,
+      "26Q1": null,
+      "26Q2": 35.0,
+      "26Q3": null
+    },
+    "美国": {
+      "25Q1": null,
+      "25Q2": null,
+      "25Q3": null,
+      "25Q4": null,
+      "26Q1": null,
+      "26Q2": null,
+      "26Q3": null
+    },
+    "中东": {
+      "25Q1": 11.7,
+      "25Q2": 13.1,
+      "25Q3": 15.1,
+      "25Q4": 14.9,
+      "26Q1": 11.0,
+      "26Q2": 10.6,
+      "26Q3": 10.7
+    },
+    "非洲": {
+      "25Q1": 19.4,
+      "25Q2": 19.2,
+      "25Q3": 22.8,
+      "25Q4": 23.1,
+      "26Q1": 19.9,
+      "26Q2": 17.8,
+      "26Q3": 13.7
+    },
+    "拉美": {
+      "25Q1": 33.7,
+      "25Q2": 34.3,
+      "25Q3": 35.2,
+      "25Q4": 37.3,
+      "26Q1": 34.8,
+      "26Q2": 30.3,
+      "26Q3": 26.2
+    },
+    "日本": {
+      "25Q1": 8.98,
+      "25Q2": null,
+      "25Q3": null,
+      "25Q4": null,
+      "26Q1": null,
+      "26Q2": null,
+      "26Q3": null
+    }
+  },
+  "regionVolumeEstimates": {
+    "印度": [
+      "25Q1",
+      "25Q2",
+      "25Q3"
+    ],
+    "欧洲": [
+      "25Q2"
+    ]
+  },
+  "regionVolumeSource": {
+    "印度": "IDC",
+    "东南亚": "Omdia",
+    "欧洲": "Counterpoint",
+    "美国": "Omdia",
+    "中东": "Omdia",
+    "非洲": "Omdia",
+    "拉美": "Omdia",
+    "日本": "IDC"
+  },
+  "regionSource": {
+    "印度": "Omdia",
+    "东南亚": "Omdia",
+    "欧洲": "Counterpoint",
+    "美国": "Counterpoint",
+    "中东": "Omdia",
+    "非洲": "Omdia",
+    "拉美": "Omdia",
+    "日本": "IDC"
+  },
+  "regionSources": {
+    "印度": [
+      {
+        "label": "IDC印度Q1",
+        "url": "https://www.idc.com/resource-center/blog/india-smartphone-market-q1-2026/"
+      },
+      {
+        "label": "印度Q2",
+        "url": "https://www.business-standard.com/technology/tech-news/apple-samsung-hold-ground-as-india-s-phone-shipments-fall-in-q2-idc-126081100465_1.html"
+      },
+      {
+        "label": "印度Q3",
+        "url": "https://mail.iconnect007.com/article/152471/india-smartphone-shipments-drop-233-in-q3-2026-amid-rising-prices/152468/pcb"
+      },
+      {
+        "label": "25Q1及26Q1",
+        "url": "https://www.stocktitan.net/news/TTGT/omdia-india-s-smartphone-shipments-fell-5-in-1q26-amid-channel-uj1wl4s0e62m.html"
+      },
+      {
+        "label": "25Q2",
+        "url": "https://omdia.tech.informa.com/pr/2025/jul/indias-smartphone-market-rose-7percent-in-q2-2025-after-an-early-inventory-led-slowdown"
+      },
+      {
+        "label": "25Q3",
+        "url": "https://omdia.tech.informa.com/pr/2025/oct/omdia-india-smartphone-market-grew-3percent-as-brands-gear-up-for-festive-season"
+      },
+      {
+        "label": "25Q4",
+        "url": "https://omdia.tech.informa.com/pr/2026/jan/indias-smartphone-shipments-fell-by-1percent-in-2025-amid-softer-demand-and-cost-pressures-vivo-remains-market-leader"
+      },
+      {
+        "label": "26Q2",
+        "url": "https://www.gsmarena.com/indian_smartphone_market_shipments_fell_13_in_q2_according_to_omdia-news-73812.php"
+      },
+      {
+        "label": "26Q3",
+        "url": "https://omdia.tech.informa.com/pr/2026/oct/indias-smartphone-shipments-fell-26percent-to-a-decade-low-third-quarter-level-despite-festive-season"
+      },
+      {
+        "label": "IDC数据转述",
+        "url": "https://telecomlead.com/smart-phone/india-smartphone-prices-surge-26-to-record-371-as-shipments-crash-23-3-in-q3-2026-idc-128764?noamp=mobile"
+      },
+      {
+        "label": "Omdia数据转述",
+        "url": "https://post.smzdm.com/p/avgp95q4/"
+      }
+    ],
+    "东南亚": [
+      {
+        "label": "26Q1及上年同期",
+        "url": "https://www.businesswirechina.com/hk/news/63033.html"
+      },
+      {
+        "label": "26Q2及上年同期",
+        "url": "https://www.businesswirechina.com/zh/news/63826.html"
+      },
+      {
+        "label": "26Q3及上年同期",
+        "url": "https://www.businesswirechina.com/zh/news/64619.html"
+      },
+      {
+        "label": "25Q4",
+        "url": "https://omdia.tech.informa.com/pr/2026/feb/samsung-regains-southeast-asia-leadership-in-2025-as-smartphone-shipments-dip-1percent"
+      }
+    ],
+    "中东": [
+      {
+        "label": "25Q1",
+        "url": "https://www.ithome.com/0/855/844.htm"
+      },
+      {
+        "label": "25Q4厂商明细",
+        "url": "https://www.sohu.com/a/988649444_120153415"
+      },
+      {
+        "label": "Omdia全年报告",
+        "url": "https://omdia.tech.informa.com/pr/2026/feb/middle-east-smartphone-market-grows-13eprcent-in-2025-memory-pressures-to-weigh-on-2026-outlook"
+      },
+      {
+        "label": "26Q1",
+        "url": "https://finance.sina.com.cn/roll/2026-05-22/doc-inhyumqk5187003.shtml"
+      },
+      {
+        "label": "26Q2及上年同期",
+        "url": "https://telecomlead.com/smart-phone/middle-east-smartphone-market-drops-19-as-premium-devices-lift-asp-to-record-448-127256"
+      },
+      {
+        "label": "26Q3及上年同期",
+        "url": "https://www.businesswirechina.com/zh/news/64677.html"
+      }
+    ],
+    "非洲": [
+      {
+        "label": "25Q1",
+        "url": "https://finance.sina.com.cn/roll/2025-05-27/doc-inexzaka8887282.shtml"
+      },
+      {
+        "label": "25Q2",
+        "url": "https://tech-ish.com/2025/08/22/africa-kenya-smartphone-market-share-q2-2025/"
+      },
+      {
+        "label": "25Q4",
+        "url": "https://telecomlead.com/smart-phone/africa-smartphone-market-grows-13-in-2025-to-84-4-mn-omdia-forecasts-23-decline-in-2026-124751"
+      },
+      {
+        "label": "26Q1",
+        "url": "https://tech-ish.com/2026/05/28/transsion-still-dominates-africas-smartphone-market-but-honor-cant-be-ignored/"
+      },
+      {
+        "label": "26Q2",
+        "url": "https://m.ithome.com/mip/html/992421.htm"
+      },
+      {
+        "label": "26Q3及上年同期",
+        "url": "https://www.businesswirechina.com/zh/news/64718.html"
+      }
+    ],
+    "拉美": [
+      {
+        "label": "25Q1",
+        "url": "https://omdia.tech.informa.com/pr/2025/jun/the-latam-smartphone-market-declined-4percent-in-q1-2025-amid-economic-uncertainty"
+      },
+      {
+        "label": "25Q2",
+        "url": "https://www.eeherald.com/section/sourcing-database/p20250901ncanlys1.html"
+      },
+      {
+        "label": "25Q3",
+        "url": "https://www.stocktitan.net/news/TTGT/omdia-latin-america-smartphone-shipments-grow-1-in-3q25-reaching-q0h8nmstkjf6.html"
+      },
+      {
+        "label": "25Q4",
+        "url": "https://post.smzdm.com/p/aqkowd32/"
+      },
+      {
+        "label": "Omdia 26Q1完整报告",
+        "url": "https://omdia.tech.informa.com/-/media/tech/omdia/assetfamily/2026/05/27/the-latin-american-smartphone-market-grows-3-in-1q26-to-348-million-units-amid-rising-memory-costs/exported/the-latin-american-smartphone-market-grows-3-in-1q26-to-348-million-units-amid-rising-memory-costs-pdf.pdf?rev=c10486adf0c04220a659cff22f315fa1&sc_lang=en"
+      },
+      {
+        "label": "26Q2",
+        "url": "https://omdia.tech.informa.com/pr/2026/sep/latin-american-smartphone-market-fell-12percent-in-2q-2026-as-rising-memory-costs-weighed-on-demand"
+      },
+      {
+        "label": "26Q3",
+        "url": "https://www.businesswirechina.com/zh/news/64747.html"
+      }
+    ],
+    "欧洲": [
+      {
+        "label": "Counterpoint 26Q1",
+        "url": "https://www.ithome.com/0/953/603.htm"
+      },
+      {
+        "label": "25Q4",
+        "url": "https://www.gsmarena.com/counterpoint_smartphone_shipments_in_europe_grew_2_in_q4_2025_but_tough_times_lie_ahead_-news-71631.php"
+      },
+      {
+        "label": "26Q2",
+        "url": "https://www.ithome.com/0/992/431.htm"
+      },
+      {
+        "label": "26Q3机构原文",
+        "url": "https://counterpointresearch.com/en/insights/europe-smartphone-shipments-drop-18-percent-yoy-in-q3-2026"
+      },
+      {
+        "label": "德国媒体披露的26Q3完整份额表",
+        "url": "https://www.connect.de/news/smartphone-markt-europa-q3-2026-counterpoint-studie-3214499.html"
+      },
+      {
+        "label": "小米26Q3财报",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-11-24/1225686123.PDF#page=5"
+      }
+    ],
+    "美国": [
+      {
+        "label": "Counterpoint美国季度出货份额",
+        "url": "https://counterpointresearch.com/en/insights/us-smartphone-market-share"
+      },
+      {
+        "label": "TechInsights北美报告",
+        "url": "https://www.techinsights.com/blog/north-america-smartphone-vendor-os-market-share-country-q1-2026"
+      },
+      {
+        "label": "Omdia美国出货量",
+        "url": "https://www.nasdaq.com/press-release/omdia-us-smartphone-market-declined-3-1q26-amid-pricing-pressure-and-carrier-subsidy"
+      }
+    ],
+    "日本": [
+      {
+        "label": "IDC亚太25Q1",
+        "url": "https://www.linkedin.com/posts/idcap_mptjp1q25newpdf-activity-7349352230103244800-5V4z"
+      },
+      {
+        "label": "MM总研2025上半财年",
+        "url": "https://www.m2ri.jp/release/detail.html?id=697"
+      },
+      {
+        "label": "2025自然年",
+        "url": "https://www.m2ri.jp/release/detail.html?id=704"
+      },
+      {
+        "label": "2025财年",
+        "url": "https://www.m2ri.jp/release/detail.html?id=714"
+      },
+      {
+        "label": "2026上半财年",
+        "url": "https://www.m2ri.jp/release/detail.html?id=747"
+      }
+    ]
+  },
+  "regionEstimates": {
+    "25Q1": {
+      "印度": [],
+      "东南亚": [],
+      "欧洲": [
+        "Samsung"
+      ],
+      "美国": [
+        "其他"
+      ],
+      "中东": [],
+      "非洲": [],
+      "拉美": [
+        "Transsion"
+      ],
+      "日本": []
+    },
+    "25Q2": {
+      "印度": [
+        "Apple",
+        "realme"
+      ],
+      "东南亚": [],
+      "欧洲": [],
+      "美国": [],
+      "中东": [],
+      "非洲": [],
+      "拉美": [],
+      "日本": []
+    },
+    "25Q3": {
+      "印度": [],
+      "东南亚": [],
+      "欧洲": [],
+      "美国": [],
+      "中东": [],
+      "非洲": [],
+      "拉美": [],
+      "日本": []
+    },
+    "25Q4": {
+      "印度": [
+        "Xiaomi",
+        "Apple"
+      ],
+      "东南亚": [
+        "Transsion"
+      ],
+      "欧洲": [],
+      "美国": [],
+      "中东": [],
+      "非洲": [],
+      "拉美": [
+        "Transsion"
+      ],
+      "日本": []
+    },
+    "26Q1": {
+      "印度": [],
+      "东南亚": [],
+      "欧洲": [],
+      "美国": [],
+      "中东": [
+        "Apple"
+      ],
+      "非洲": [],
+      "拉美": [],
+      "日本": []
+    },
+    "26Q2": {
+      "印度": [],
+      "东南亚": [],
+      "欧洲": [],
+      "美国": [],
+      "中东": [],
+      "非洲": [],
+      "拉美": [],
+      "日本": []
+    },
+    "26Q3": {
+      "印度": [],
+      "东南亚": [],
+      "欧洲": [],
+      "美国": [],
+      "中东": [],
+      "非洲": [],
+      "拉美": [],
+      "日本": []
+    }
+  },
+  "regionNotes": "中东不含土耳其，美国不含加拿大。印度总量用 IDC，份额和份额加权用 Omdia。欧洲用 Counterpoint，美国份额用 Counterpoint、总量用 Omdia。区域按原报告品牌范围列示，部分不含子品牌。",
+  "regionSupplement": "日本 26Q2–Q3 合计出货 1,252.2 万台，苹果占 42.8%（MM 总研），未拆分到单季。",
+  "regionBrandUnits": {
+    "25Q1": {
+      "印度": {},
+      "东南亚": {
+        "Transsion": 3.7
+      },
+      "欧洲": {},
+      "美国": {},
+      "中东": {
+        "Honor": 1.2,
+        "Transsion": 1.9
+      },
+      "非洲": {
+        "Honor": 0.7,
+        "Transsion": 9.0
+      },
+      "拉美": {
+        "Honor": 2.6,
+        "Transsion": 2.1
+      },
+      "日本": {}
+    },
+    "25Q2": {
+      "印度": {},
+      "东南亚": {
+        "Transsion": 4.6
+      },
+      "欧洲": {},
+      "美国": {},
+      "中东": {
+        "Honor": 1.3,
+        "Transsion": 2.0
+      },
+      "非洲": {
+        "Honor": 0.8,
+        "Transsion": 9.7
+      },
+      "拉美": {
+        "Honor": 2.9,
+        "Transsion": 2.4
+      },
+      "日本": {}
+    },
+    "25Q3": {
+      "印度": {},
+      "东南亚": {
+        "Transsion": 4.6
+      },
+      "欧洲": {},
+      "美国": {},
+      "中东": {
+        "Honor": 1.6,
+        "Transsion": 2.7
+      },
+      "非洲": {
+        "Honor": 0.9,
+        "Transsion": 11.6
+      },
+      "拉美": {
+        "Honor": 2.9,
+        "Transsion": 2.5
+      },
+      "日本": {}
+    },
+    "25Q4": {
+      "印度": {},
+      "东南亚": {
+        "Transsion": 3.5
+      },
+      "欧洲": {},
+      "美国": {},
+      "中东": {
+        "Honor": 1.9,
+        "Transsion": 1.7
+      },
+      "非洲": {
+        "Honor": 1.1,
+        "Transsion": 10.2
+      },
+      "拉美": {
+        "Honor": 3.4
+      },
+      "日本": {}
+    },
+    "26Q1": {
+      "印度": {},
+      "东南亚": {
+        "Transsion": 3.4
+      },
+      "欧洲": {},
+      "美国": {},
+      "中东": {
+        "Honor": 2.0,
+        "Transsion": 1.3
+      },
+      "非洲": {
+        "Transsion": 9.3
+      },
+      "拉美": {
+        "Honor": 3.4
+      },
+      "日本": {}
+    },
+    "26Q2": {
+      "印度": {},
+      "东南亚": {
+        "Transsion": 3.4
+      },
+      "欧洲": {},
+      "美国": {},
+      "中东": {
+        "Honor": 1.3,
+        "Transsion": 1.2
+      },
+      "非洲": {
+        "Honor": 0.9,
+        "Transsion": 8.3
+      },
+      "拉美": {
+        "Honor": 2.0,
+        "Transsion": 2.0
+      },
+      "日本": {}
+    },
+    "26Q3": {
+      "印度": {},
+      "东南亚": {
+        "Transsion": 2.6
+      },
+      "欧洲": {},
+      "美国": {},
+      "中东": {
+        "Honor": 1.1,
+        "Transsion": 0.9
+      },
+      "非洲": {
+        "Honor": 0.8,
+        "Transsion": 6.6
+      },
+      "拉美": {
+        "Honor": 2.2
+      },
+      "日本": {}
+    }
+  }
+}

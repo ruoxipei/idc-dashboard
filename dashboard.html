@@ -456,10 +456,8 @@ tr:hover { background: #f8fafc; }
   <!-- ===== Tab 4: 海外 / 全球 ===== -->
   <div class="tab-pane" id="tab-overseas">
     <div class="note" style="background:#fef3c7; border-left-color:#f59e0b; color:#78350f;">
-      ⚠️ <b>数据说明</b>：全球优先采用 <b>IDC Worldwide Quarterly Mobile Phone Tracker 公开季度表</b>，中国采用用户确认准确的国内季度底稿。
-      <b>海外推算值 = 全球出货量 − 中国出货量</b>，不是 IDC 直接公布的“海外”字段；海外 YoY 也由倒减结果计算。
-      IDC 未公开的厂商季度绝对量会明确标成估算/同比反推，公开新闻仅作补充校验。
-      仅 <b>季度粒度</b>（IDC 全球数据无月度公开）。<span id="overseasEstNote"></span>
+      ⚠️ <b>数据说明</b>　全球优先取 IDC 季度表，中国大陆取 IDC PRC 1125 版。<b>海外推算值 = 全球出货量 − 中国大陆出货量</b>，传音海外按全球计。单位 M 为百万台。
+      <span id="overseasEstNote"></span>
     </div>
 
     <!-- 海外期间筛选 -->
@@ -493,7 +491,7 @@ tr:hover { background: #f8fafc; }
     <!-- ① 全球大势 -->
     <div class="section-anchor" id="osec-global">
       <span class="num">1</span> 全球出货大势
-      <span class="desc">10 个季度走势 + 全球/中国/海外占比</span>
+      <span class="desc">11 个季度走势 + 全球/中国/海外占比</span>
     </div>
     <div class="kpi-total-row" id="overseasKpiTotal" style="grid-template-columns: 1fr 1fr 1fr;"></div>
     <div class="card">
@@ -527,8 +525,8 @@ tr:hover { background: #f8fafc; }
       <div id="chartOverseasSplit" class="chart" style="height:380px;"></div>
     </div>
     <div class="card">
-      <div class="card-title">25Q1–26Q2 分厂商海外出货规模与 YoY
-        <div class="actions"><button onclick="window.location.href='downloads/IDC海外手机出货_25Q1-26Q2.xlsx'">📊 下载完整 Excel</button></div>
+      <div class="card-title">25Q1–26Q3 分厂商海外出货规模与 YoY
+        <div class="actions"><button onclick="window.location.href='downloads/IDC海外手机出货_25Q1-26Q3.xlsx'">📊 下载完整 Excel</button></div>
       </div>
       <div style="overflow-x:auto;"><table id="overseasVendorQuarterlyTbl"></table></div>
     </div>
@@ -546,16 +544,17 @@ tr:hover { background: #f8fafc; }
       <div class="card-title"><span class="ov-period">--</span> 各区域 TOP 厂商份额（%）
         <div class="actions"><button onclick="downloadChart('chartRegionShare','区域TOP厂商')">📷 PNG</button></div>
       </div>
-      <div id="chartRegionShare" class="chart" style="height:460px;"></div>
+      <div style="overflow-x:auto;"><div id="chartRegionShare" class="chart" style="height:460px;min-width:1100px;"></div></div>
+      <div id="regionScope" style="font-size:12px;line-height:1.7;color:#64748b;"></div>
     </div>
 
     <!-- ⑤ 中国厂商出海 -->
     <div class="section-anchor" id="osec-china-go">
       <span class="num">5</span> 中国厂商出海专题
-      <span class="desc">HMOVR + 传音 在 7 大区的份额分布（地缘倾向）</span>
+      <span class="desc">八家厂商在当地智能手机出货中的份额</span>
     </div>
     <div class="card">
-      <div class="card-title">各厂商在 7 大区的份额分布（热力图）
+      <div class="card-title"><span class="ov-period">--</span> 各厂商在 8 个市场的份额分布（热力图）
         <div class="actions"><button onclick="downloadChart('chartBrandRegion','品牌区域热力')">📷 PNG</button></div>
       </div>
       <div id="chartBrandRegion" class="chart" style="height:420px;"></div>
@@ -572,6 +571,6 @@ tr:hover { background: #f8fafc; }
 <div id="status">就绪</div>
 <div id="dropzone">📂 释放以加载数据文件</div>
 
-<script src="dashboard.js"></script>
+<script src="dashboard.js?v=2026q3-1"></script>
 </body>
 </html>
